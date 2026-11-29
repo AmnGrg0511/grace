@@ -150,7 +150,34 @@
   h2 .anchor { opacity: 0; margin-left: 10px; color: var(--accent-dim); text-decoration: none; font-family: var(--mono); font-weight: 400; font-size: 15px; }
   h2:hover .anchor { opacity: 1; }
   .lead.small { font-size: 13.5px; margin-top: 14px; }
-  @media (max-width: 640px) { .hero { padding: 52px 0 40px; } nav .right { gap: 12px; } }
+  @media (max-width: 640px) {
+    nav { gap: 10px; padding: 10px 0; }
+    nav .brand { font-size: 14.5px; }
+    nav .right { gap: 4px; max-width: calc(100% - 92px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    nav .right::-webkit-scrollbar { display: none; }
+    nav .right a { padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+    .hero { padding: 42px 0 34px; }
+    .hero h1 { font-size: clamp(26px, 7.6vw, 30px); }
+    .hero p.sub { font-size: 15.5px; margin-bottom: 24px; }
+    .wordmark { font-size: 9px; }
+    .install { gap: 8px; }
+    .install code { font-size: 12.5px; padding: 11px 14px; max-width: calc(100% - 52px); }
+    .icon-btn { width: 42px; height: 42px; }
+    .strip { padding: 18px 0 4px; }
+    .strip .list { font-size: 12.5px; line-height: 2; }
+    .strip .list i { padding: 0 5px; }
+    section { padding: 32px 0; }
+    .lead { font-size: 15px; }
+    .term pre { font-size: 10.5px; line-height: 1.5; padding: 14px 14px; }
+    .dl { grid-template-columns: 1fr; }
+    table.fit, table.fit tr, table.fit td { display: block; }
+    table.fit th { display: none; }
+    table.fit tr { border-bottom: 0; }
+    table.fit td { border-bottom: 0; padding: 4px 0; }
+    table.fit td:first-child { margin-bottom: 2px; }
+    table.fit td:nth-child(2) { padding-bottom: 2px; }
+    table.fit td:last-child { margin-top: 2px; padding-top: 2px; }
+  }
 </style>
 </head>
 <body>
