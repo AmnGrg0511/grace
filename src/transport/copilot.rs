@@ -272,7 +272,7 @@ fn exchange_for_session_token(oauth_token: &str) -> Result<SessionToken> {
         .map_err(|e| AgentError::Transport(format!("failed to read token exchange body: {e}")))?;
     if !status.is_success() {
         return Err(AgentError::Config(format!(
-            "Copilot session-token exchange returned {status} — the OAuth token is likely \
+            "Copilot session-token exchange returned {status}: the OAuth token is likely \
              stale or revoked; delete GITHUB_COPILOT_TOKEN from ~/.grace/.env and re-run to \
              re-authenticate. Raw: {}",
             truncate_utf8(&text, 300)

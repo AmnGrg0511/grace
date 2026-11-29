@@ -48,7 +48,7 @@ pub fn validate_session_id(id: &str) -> Result<()> {
         || id.contains(['/', '\\', '.', ':', '\0']);
     if bad {
         return Err(AgentError::Config(format!(
-            "invalid session id {id:?} — must be 1-{MAX_LEN} characters and contain no '/', '\\', '.', ':' or NUL"
+            "invalid session id {id:?}, must be 1-{MAX_LEN} characters and contain no '/', '\\', '.', ':' or NUL"
         )));
     }
     Ok(())
@@ -131,7 +131,7 @@ impl SessionLock {
                 Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists && attempt < 2 => {
                     if Self::is_held(session_id) {
                         return Err(AgentError::Config(format!(
-                            "session \"{session_id}\" is already open in another terminal — close it there or use --session <other>"
+                            "session \"{session_id}\" is already open in another terminal, close it there or use --session <other>"
                         )));
                     }
                     // Stale (dead holder, recycled pid, garbage): reclaim

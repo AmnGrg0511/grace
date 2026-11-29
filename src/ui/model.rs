@@ -97,17 +97,17 @@ fn match_model_query(items: &[ModelCandidate], query: &str) -> Vec<usize> {
         .collect()
 }
 
-/// Print a candidate compactly: `name — model (base_url)`.
+/// Print a candidate compactly: `name · model (base_url)`.
 fn describe_candidate(c: &ModelCandidate) -> String {
     let ctx = match c.context_window {
         Some(w) => format!("{}k ctx", w / 1000),
         None => String::new(),
     };
     if c.base_url.is_empty() {
-        format!("{} — {} (custom endpoint)", c.name, c.model)
+        format!("{} · {} (custom endpoint)", c.name, c.model)
     } else {
         format!(
-            "{} — {} ({} · {})",
+            "{} · {} ({} · {})",
             c.name,
             c.model,
             short_url(&c.base_url),
@@ -291,7 +291,7 @@ fn apply_model_switch(
                         };
                         let trimmed = raw.trim().to_string();
                         if trimmed.is_empty() {
-                            println!("key is empty — type it again");
+                            println!("key is empty, type it again");
                             continue;
                         }
                         break Some(trimmed);
@@ -300,7 +300,7 @@ fn apply_model_switch(
         };
         let Some(key) = key else {
             if !is_copilot_target {
-                println!("no key provided — staying on the current endpoint.");
+                println!("no key provided, staying on the current endpoint.");
             }
             return None;
         };
@@ -398,7 +398,7 @@ fn pick_model_interactive(
         .or_else(|| crate::config::settings::Settings::load().default_base_url.clone())
         .unwrap_or_default();
     if base_url.is_empty() {
-        println!("no provider configured — /provider picks one first.");
+        println!("no provider configured, /provider picks one first.");
         return None;
     }
     let name = friendly_endpoint_name(&base_url);
@@ -597,7 +597,7 @@ fn pick_reasoning_level(current: Option<String>, skin: &Skin) -> Option<String> 
         ("none", "no reasoning parameter is sent"),
         ("low", "quick answers, light thinking"),
         ("medium", "balanced depth"),
-        ("high", "deepest reasoning — slower and costlier"),
+        ("high", "deepest reasoning, slower and costlier"),
     ];
     let items: Vec<Pick> = options
         .iter()
@@ -636,7 +636,7 @@ pub(crate) fn handle_provider_command(
     let current = transport.current();
     if current.current_model().is_none() {
         println!(
-            "this transport ({}) has no switchable model — /model sets one first.",
+            "this transport ({}) has no switchable model, /model sets one first.",
             current.name()
         );
         return;
@@ -692,7 +692,7 @@ pub(crate) fn handle_provider_command(
             "{}",
             skin.paint_badge(
                 Role::Error,
-                &format!("note: \"{model}\" is not in {name}'s model list — pick one:", name = picked.name)
+                &format!("note: \"{model}\" is not in {name}'s model list, pick one:", name = picked.name)
             )
         );
         let known: Vec<(String, Option<u32>)> = candidates
@@ -754,7 +754,7 @@ pub(crate) fn handle_effort_command(
     match arg.trim().to_ascii_lowercase().as_str() {
         "none" => apply(None),
         l @ ("low" | "medium" | "high") => apply(Some(l)),
-        other => println!("usage: /effort [low|medium|high|none] — got '{other}'"),
+        other => println!("usage: /effort [low|medium|high|none], got '{other}'"),
     }
 }
 
@@ -807,7 +807,7 @@ pub(crate) fn pick_model_for_endpoint(
         })
         .chain(std::iter::once(Pick::new(
             "other",
-            "other — type a model id",
+            "other: type a model id",
         )))
         .collect();
     let choice = pick(&items, skin, "pick a model")?;

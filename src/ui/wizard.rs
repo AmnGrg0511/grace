@@ -118,7 +118,7 @@ pub fn run_onboarding_wizard() -> Result<(String, String, String), Box<dyn std::
     use crate::ui::picker::{pick, Pick};
 
     println!(
-        "\ngrace needs a model provider — this only runs once, choices are saved to ~/.grace/\n"
+        "\ngrace needs a model provider, this only runs once, choices are saved to ~/.grace/\n"
     );
     let skin = crate::ui::skin::by_name(None);
 
@@ -174,7 +174,7 @@ pub fn run_onboarding_wizard() -> Result<(String, String, String), Box<dyn std::
                 return Err("no API key provided".into());
             };
             if typed.is_empty() {
-                println!("key is empty — enter the key again");
+                println!("key is empty, enter the key again");
                 continue;
             }
             break typed;
@@ -202,7 +202,7 @@ pub fn run_onboarding_wizard() -> Result<(String, String, String), Box<dyn std::
             })
     };
     if live_models.is_empty() && api_key.is_empty() && !preset.models.is_empty() {
-        println!("(couldn't reach {}'s /models endpoint — showing known models)", preset.label);
+        println!("(couldn't reach {}'s /models endpoint, showing known models)", preset.label);
     }
 
     let known: Vec<(String, Option<u32>)> = preset
@@ -239,7 +239,7 @@ pub fn run_onboarding_wizard() -> Result<(String, String, String), Box<dyn std::
             crate::config::env::env_file_path().display()
         );
     }
-    println!("\nsaved — future runs won't ask again. edit ~/.grace/config.toml or ~/.grace/.env to change.\n");
+    println!("\nsaved, future runs won't ask again. edit ~/.grace/config.toml or ~/.grace/.env to change.\n");
 
     Ok((model, base_url, api_key))
 }

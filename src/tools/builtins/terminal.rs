@@ -127,7 +127,7 @@ pub fn validate_command(command: &str, allow: &[String]) -> Result<()> {
             '"' if !in_single => in_double = !in_double,
             ';' | '|' | '&' if !in_single && !in_double => {
                 return Err(AgentError::Tool(format!(
-                    "command refused: '{c}' outside quotes — chaining not allowed"
+                    "command refused: '{c}' outside quotes, chaining not allowed"
                 )));
             }
             '`' | '\n' => {
@@ -325,7 +325,7 @@ impl BashTool {
             .find(|&i| s.is_char_boundary(i))
             .unwrap_or(s.len());
         format!(
-            "{}\n... [{} bytes omitted — output too large, re-run with a narrower command] ...\n{}",
+            "{}\n... [{} bytes omitted, output too large, re-run with a narrower command] ...\n{}",
             &s[..head_end],
             s.len() - head_end - (s.len() - tail_start),
             &s[tail_start..]
@@ -421,7 +421,7 @@ impl BashTool {
                 // Same contract as the foreground loop: a waiting user beats
                 // a job that may run for hours.
                 if turn_interrupted() {
-                    return Ok("[status: wait abandoned — interrupted by ctrl-c]".to_string());
+                    return Ok("[status: wait abandoned, interrupted by ctrl-c]".to_string());
                 }
                 std::thread::sleep(std::time::Duration::from_millis(200));
             }
@@ -437,7 +437,7 @@ impl BashTool {
         let tail = match status {
             None => "\n[status: running]".to_string(),
             Some((code, true)) => format!(
-                "\n[status: TIMED OUT — process killed, last exit code n/a (was {:?})]",
+                "\n[status: TIMED OUT, process killed, last exit code n/a (was {:?})]",
                 code
             ),
             Some((code, false)) => format!("\n[status: exited, code {}]", code.unwrap_or(-1)),
@@ -534,10 +534,10 @@ impl Tool for BashTool {
             ));
         }
         if timed_out && turn_interrupted() {
-            result.push_str("\n[INTERRUPTED — killed by ctrl-c]");
+            result.push_str("\n[INTERRUPTED, killed by ctrl-c]");
         } else if timed_out {
             result.push_str(&format!(
-                "\n[TIMED OUT after {:?} — process killed. Long-running commands \
+                "\n[TIMED OUT after {:?}; process killed. Long-running commands \
                  (servers, watchers) should be backgrounded with `&` and polled, \
                  or GRACE_TERMINAL_TIMEOUT raised for a known-slow one-off.]",
                 Self::timeout().unwrap_or_default()

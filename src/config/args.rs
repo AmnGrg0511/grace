@@ -155,7 +155,7 @@ impl Config {
             // instead of happening silently.
             if reg.get(tool.name()).is_some() {
                 eprintln!(
-                    "[grace] warning: plugin tool '{}' shadows an already-registered tool — the plugin's version will run",
+                    "[grace] warning: plugin tool '{}' shadows an already-registered tool, the plugin's version will run",
                     tool.name()
                 );
             }

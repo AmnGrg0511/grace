@@ -494,7 +494,7 @@ mod tests {
         for meta in SkillStore::new(&root).list_meta() {
             assert_ne!(
                 meta.description, meta.name,
-                "{} fell back to its name — frontmatter is missing or malformed",
+                "{} fell back to its name, frontmatter is missing or malformed",
                 meta.name
             );
         }

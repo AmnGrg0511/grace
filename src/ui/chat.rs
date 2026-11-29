@@ -334,7 +334,7 @@ pub fn run_chat(
                     Some("off") => tools.set_read_only(false),
                     Some(other) => {
                         println!(
-                            "usage: /readonly [on|off] (no argument toggles) — got '{other}'"
+                            "usage: /readonly [on|off] (no argument toggles), got '{other}'"
                         );
                         continue;
                     }
@@ -343,9 +343,9 @@ pub fn run_chat(
                 println!(
                     "read-only mode {}.",
                     if tools.is_read_only() {
-                        "on — write, edit, bash, and delegate are unavailable until /readonly off"
+                        "on: write, edit, bash, and delegate are unavailable until /readonly off"
                     } else {
-                        "off — all tools restored"
+                        "off: all tools restored"
                     }
                 );
                 continue;
@@ -360,7 +360,7 @@ pub fn run_chat(
                 println!("{}\n", chat_banner(&skin));
                 println!(
                     "{}",
-                    skin.paint_badge(Role::Hint, "(view cleared — conversation context unchanged)")
+                    skin.paint_badge(Role::Hint, "(view cleared, conversation context unchanged)")
                 );
                 continue;
             }
@@ -421,7 +421,7 @@ fn handle_rename_command(
     let Some(sid) = current_session else {
         println!(
             "{}",
-            skin.paint_badge(Role::Error, "no open session to rename — start one with a message or /session")
+            skin.paint_badge(Role::Error, "no open session to rename, start one with a message or /session")
         );
         return;
     };
@@ -510,7 +510,7 @@ fn handle_info_command(view: InfoView<'_>, skin: &Skin) {
         None => println!(
             "  {}{}",
             dim("name     "),
-            dim("(unsaved — send a message to start one)")
+            dim("(unsaved, send a message to start one)")
         ),
     }
     println!("  {}{}", dim("elapsed  "), elapsed);
@@ -667,7 +667,7 @@ fn handle_skin_command(arg: &str, skin: &mut Skin) {
     } else if names.iter().any(|n| n == arg) {
         arg.to_string()
     } else {
-        println!("unknown skin \"{arg}\" — available: {}", names.join(", "));
+        println!("unknown skin \"{arg}\", available: {}", names.join(", "));
         return;
     };
     *skin = crate::ui::skin::by_name(Some(&picked));
@@ -781,7 +781,7 @@ fn refetch_system_prompt(
             Some(env),
         ) {
             Ok(sp) => first.content = sp,
-            Err(e) => println!("error rebuilding the system prompt: {e} — keeping the previous one"),
+            Err(e) => println!("error rebuilding the system prompt: {e}, keeping the previous one"),
         }
     }
 }
@@ -815,7 +815,7 @@ fn handle_session_command(
         match crate::config::build_system_prompt(system_override, memory, skills, sessions, query, Some(env)) {
             Ok(sp) => Message::system(sp),
             Err(e) => {
-                println!("error building the system prompt: {e} — using the bare soul");
+                println!("error building the system prompt: {e}, using the bare soul");
                 Message::system(crate::config::load_soul())
             }
         }
@@ -922,7 +922,7 @@ fn handle_session_command(
     let sid = &choice;
     if crate::session::SessionLock::is_held(sid) {
         println!(
-            "session is open in another terminal — switching here would co-own it (concurrent writes may interleave). switch anyway? [y/N]"
+            "session is open in another terminal, switching here would co-own it (concurrent writes may interleave). switch anyway? [y/N]"
         );
         match reader.read_line("") {
             Some(ans) if ans.trim().eq_ignore_ascii_case("y") => {}
@@ -967,7 +967,7 @@ pub(crate) fn empty_answer_note(skin: &Skin, answer: &str) -> String {
     if answer.trim().is_empty() {
         skin.paint_badge(
             Role::Hint,
-            "(no output — the model returned nothing; try rephrasing)",
+            "(no output, the model returned nothing; try rephrasing)",
         )
     } else {
         String::new()
@@ -1142,7 +1142,7 @@ pub fn run_one_chat_turn(
             // `messages`/the session — only the final answer is missing.
             // Keep the partial progress in context so the next turn builds
             // on it.
-            println!("\n(interrupted — back to prompt)\n");
+            println!("\n(interrupted, back to prompt)\n");
             None
         }
         Err(e) => {
@@ -1476,7 +1476,7 @@ fn handle_jump_command(
     skin: &Skin,
 ) -> Option<String> {
     let Some(sid) = current_session else {
-        println!("no session in use — nothing to jump within.");
+        println!("no session in use, nothing to jump within.");
         return None;
     };
     let user_rows = match sessions.list_user_rows(sid) {
@@ -1530,7 +1530,7 @@ fn handle_jump_command(
                 messages.push(sys);
             }
             messages.extend(remaining);
-            println!("dropped {removed} message(s) — re-sending from the picked prompt.");
+            println!("dropped {removed} message(s), re-sending from the picked prompt.");
             Some(edited)
         }
         Err(e) => {
@@ -1575,7 +1575,7 @@ fn handle_compact_command(
                 )
             );
         }
-        None => println!("nothing to compact — the context is already minimal."),
+        None => println!("nothing to compact, the context is already minimal."),
     }
 }
 
@@ -1603,7 +1603,7 @@ fn handle_dump_command(messages: &[Message], arg: &str) {
     }
     use std::io::IsTerminal as _;
     if !std::io::stdout().is_terminal() {
-        println!("the clipboard needs a TTY — use /dump FILE instead.");
+        println!("the clipboard needs a TTY, use /dump FILE instead.");
         return;
     }
     // Terminals cap OSC52 payloads (tmux defaults to ~74 KB); beyond that,
@@ -1611,7 +1611,7 @@ fn handle_dump_command(messages: &[Message], arg: &str) {
     let b64 = crate::util::base64_encode(text.as_bytes());
     if b64.len() > 100_000 {
         println!(
-            "context too large for the clipboard escape ({} KB encoded) — use /dump FILE.",
+            "context too large for the clipboard escape ({} KB encoded), use /dump FILE.",
             b64.len() / 1024
         );
         return;
@@ -1620,7 +1620,7 @@ fn handle_dump_command(messages: &[Message], arg: &str) {
     print!("\x1b]52;c;{b64}\x07");
     let _ = std::io::stdout().flush();
     println!(
-        "copied {} chars to the clipboard (OSC52 — nothing appeared if your terminal refuses it).",
+        "copied {} chars to the clipboard (OSC52, nothing appeared if your terminal refuses it).",
         text.chars().count()
     );
 }

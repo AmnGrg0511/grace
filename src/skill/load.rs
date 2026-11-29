@@ -20,7 +20,7 @@ impl Tool for ListSkillsTool {
         "list_skills"
     }
     fn description(&self) -> &str {
-        "List available skills (name — one-line description) that can be loaded with load_skill."
+        "List available skills (name: one-line description) that can be loaded with load_skill."
     }
     fn parameters(&self) -> serde_json::Value {
         serde_json::json!({"type": "object", "properties": {}})
@@ -35,14 +35,14 @@ impl Tool for ListSkillsTool {
             // lines, so a bare name (recall may not have surfaced it) would
             // leave it guessing at the skill's purpose. When a skill has no
             // frontmatter the description falls back to its name; don't print
-            // "name — name".
+            // "name: name".
             Ok(meta
                 .iter()
                 .map(|m| {
                     if m.description == m.name {
                         m.name.clone()
                     } else {
-                        format!("{} — {}", m.name, m.description)
+                        format!("{}: {}", m.name, m.description)
                     }
                 })
                 .collect::<Vec<_>>()
@@ -130,7 +130,7 @@ mod tests {
             .unwrap();
         assert_eq!(
             out,
-            "perforce-review — Reviews a pending Perforce changelist for correctness."
+            "perforce-review: Reviews a pending Perforce changelist for correctness."
         );
         let _ = std::fs::remove_dir_all(&dir);
     }

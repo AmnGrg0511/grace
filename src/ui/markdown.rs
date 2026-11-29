@@ -1052,7 +1052,7 @@ mod tests {
                 "1".to_string(),
                 "slec-tdd".to_string(),
                 "✅".to_string(),
-                "Triage of obs_novel sanity log: 273 lines, one Output-Map falsified in transaction 2 (SEQ-FBS). Verdict: genuine falsification — this is the golden-run failure, not an environment issue."
+                "Triage of obs_novel sanity log: 273 lines, one Output-Map falsified in transaction 2 (SEQ-FBS). Verdict: genuine falsification, this is the golden-run failure, not an environment issue."
                     .to_string(),
             ],
         ];

@@ -319,7 +319,7 @@ fn close_out_pending(
         messages.push(Message::tool(
             call.id.clone(),
             call.name().to_string(),
-            "[interrupted — no result]",
+            "[interrupted, no result]",
         ));
         notify_message(messages, on_message);
     }

@@ -45,7 +45,7 @@ fn every_tool_spec_is_valid_for_an_openai_compatible_provider() {
         assert!(!spec.name.is_empty());
         assert!(
             !spec.description.is_empty(),
-            "{} has no description — the model has nothing to decide on",
+            "{} has no description, the model has nothing to decide on",
             spec.name
         );
         assert_eq!(spec.parameters["type"], "object", "{}", spec.name);
@@ -297,7 +297,7 @@ fn skill_tools_discover_and_load_from_a_directory() {
     // view of a skill's purpose before it decides to load_skill.
     assert_eq!(
         reg.execute("list_skills", "{}").unwrap(),
-        "greet — Says hello."
+        "greet: Says hello."
     );
     let loaded = reg
         .execute("load_skill", r#"{"name":"greet"}"#)

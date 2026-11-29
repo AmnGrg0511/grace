@@ -104,7 +104,7 @@ impl Tool for AskTool {
             PromptResult::Answered(a) => Ok(a.trim().to_string()),
             PromptResult::Declined => Ok(DECLINED_MARKER.to_string()),
             PromptResult::Unavailable => Err(AgentError::Tool(
-                "the user cannot be reached right now (no interactive channel — \
+                "the user cannot be reached right now (no interactive channel: \
                  one-shot mode or no terminal); proceed with your best judgment \
                  instead of asking"
                     .into(),

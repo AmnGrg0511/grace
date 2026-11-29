@@ -198,7 +198,7 @@ pub fn parse_sse_stream(
 
 /// The error an EOF without the `[DONE]` marker produces — a dead stream,
 /// not a (possibly empty) partial answer.
-const CUT_OFF_ERROR: &str = "stream ended before the [DONE] marker — the response was cut off";
+const CUT_OFF_ERROR: &str = "stream ended before the [DONE] marker, the response was cut off";
 
 /// A `Read` adapter that lets an interrupt flag abort a blocked socket read.
 ///
@@ -458,7 +458,7 @@ fn terminal_stream_error(
     }
     if emitted {
         AgentError::Transport(format!(
-            "the response was cut off mid-stream after partial output — the answer \
+            "the response was cut off mid-stream after partial output; the answer \
              is incomplete and the request was not retried (a retry would duplicate \
              it on screen): {e}"
         ))

@@ -175,7 +175,7 @@ impl SubAgentReport {
             self.answer.clone()
         } else {
             format!(
-                "[sub-agent stopped after exhausting its {} iteration budget — \
+                "[sub-agent stopped after exhausting its {} iteration budget; \
                  the result below is incomplete]\n\n{}",
                 self.budget, self.answer
             )

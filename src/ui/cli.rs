@@ -373,13 +373,13 @@ fn run_action(action: &Action) -> Result<ExitCode, BoxedError> {
             let sessions = SessionStore::open(SessionStore::default_path())?;
             let ids = sessions.list_sessions()?;
             if ids.is_empty() {
-                println!("no sessions yet — use --session <id> to start one.");
+                println!("no sessions yet, use --session <id> to start one.");
             } else {
                 println!("sessions (most recently active first):");
                 let titles = sessions.get_titles(&ids).unwrap_or_default();
                 for id in &ids {
                     match titles.get(id) {
-                        Some(title) => println!("  {id}  —  {title}"),
+                        Some(title) => println!("  {id}  ·  {title}"),
                         None => println!("  {id}"),
                     }
                 }
@@ -547,7 +547,7 @@ pub fn pick_or_create_default_session(sessions: &SessionStore) -> String {
         Ok(None) => {
             if !sessions.list_sessions().unwrap_or_default().is_empty() {
                 println!(
-                    "[grace] every existing session is already open in another terminal — starting a new session."
+                    "[grace] every existing session is already open in another terminal, starting a new session."
                 );
             }
             crate::ui::chat::short_session_id()
@@ -558,7 +558,7 @@ pub fn pick_or_create_default_session(sessions: &SessionStore) -> String {
 
 /// The `--help` body. A const rather than an inline literal so a test can
 /// assert every advertised flag is documented without capturing stdout.
-pub const HELP_TEXT: &str = r#"grace — minimal vendor-neutral ReAct agent
+pub const HELP_TEXT: &str = r#"grace: minimal vendor-neutral ReAct agent
 
 Usage:
   grace                        Interactive REPL (bare grace means chat)
@@ -573,7 +573,7 @@ Flags:
   --list-sessions        List saved session ids, most recently active first, and exit
   --search-sessions <q>  Full-text search past session turns (SQLite FTS5) and exit
   --remember <fact>      Store a durable fact (SQLite memory) and exit
-  --base-url <url>       OpenAI-compatible endpoint (http:// or https://) — GitHub Copilot's
+  --base-url <url>       OpenAI-compatible endpoint (http:// or https://); GitHub Copilot's
                           is https://api.githubcopilot.com; the picker (no --model given) will
                           mint its key via OAuth device flow instead of asking you to paste one
                           (OpenRouter: https://openrouter.ai/api/v1, key from --api-key

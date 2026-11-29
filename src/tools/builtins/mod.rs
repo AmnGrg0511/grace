@@ -56,7 +56,7 @@ mod tests {
             );
             assert!(
                 !spec.description.is_empty(),
-                "tool {} needs a description — it is the only thing telling the model when to use it",
+                "tool {} needs a description, it is the only thing telling the model when to use it",
                 spec.name
             );
         }

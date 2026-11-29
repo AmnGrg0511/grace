@@ -951,7 +951,7 @@ mod tests {
         assert!(result.outcome.changed());
         assert!(
             result.outcome.after_tokens <= c.target_tokens(),
-            "after={} exceeds target {} — the summary cost was not reserved",
+            "after={} exceeds target {}, the summary cost was not reserved",
             result.outcome.after_tokens,
             c.target_tokens()
         );

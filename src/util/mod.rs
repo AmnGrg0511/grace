@@ -77,7 +77,7 @@ pub fn base64_encode(data: &[u8]) -> String {
 /// screen-wide.
 pub fn announce_retry(attempt: u32, max: u32, reason: &str) {
     eprintln!(
-        "[grace] retry {attempt}/{max} — {reason}",
+        "[grace] retry {attempt}/{max}, {reason}",
         reason = truncate_utf8_display(reason, 80)
     );
 }
