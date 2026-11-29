@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.4.2
+
+**Fixed**
+- Copilot requests now send the User-Agent and the IDE-auth headers
+  (Editor-Version, Editor-Plugin-Version, Copilot-Integration-Id) that
+  GitHub's API requires. Previously the session-token exchange was
+  rejected with 403 (a missing User-Agent looks like an auth failure)
+  and /models 400'd with "missing Editor-Version header for IDE auth".
+- The token-exchange error no longer over-asserts the cause ("may be
+  stale or revoked" instead of "is likely"); the raw response body was
+  always printed.
+- User-facing copy (help text, errors, hints, pickers, status lines)
+  uses a plain, direct voice: fewer em-dashes, cleaner separators.
+  Skill lists now read `name: description`. Model-facing prompt text
+  and protocol markers are unchanged.
+
 ## v0.4.1
 
 **Fixed**
