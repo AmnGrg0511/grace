@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>grace — a minimal agent core</title>
-<meta name="description" content="A minimal Rust ReAct agent core. The agent engine is ~3,000 lines you can audit; invariants in the open, 599 tests, one static binary. Runs on any OpenAI-compatible endpoint, including corporate gateways.">
-<meta property="og:title" content="grace — the agent you can audit">
-<meta property="og:description" content="The agent engine is ~3,000 lines and knows nothing about the CLI. Invariants in the open, 599 tests, one static binary. Built for corporate gateways and any OpenAI-compatible endpoint.">
+<title>grace — one binary, any endpoint</title>
+<meta name="description" content="One binary. Any endpoint. No accounts. A minimal Rust agent core for your terminal — and your corporate gateway.">
+<meta property="og:title" content="grace — one binary, any endpoint">
+<meta property="og:description" content="A minimal agent core in Rust. Honest errors, bounded delegation, memory that never leaves your machine.">
 <meta property="og:image" content="logo.png">
 <link rel="icon" href="logo.png">
 <style>
@@ -38,16 +38,21 @@
   .hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p.sub { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0 auto 30px; }
   .install { display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .install code { font-family: var(--mono); font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 12px 16px; overflow-x: auto; max-width: 640px; display: block; }
-  .install button { font-family: var(--mono); font-size: 13.5px; background: var(--grad); color: #140a02; border: 0; border-radius: 999px; padding: 13px 20px; cursor: pointer; font-weight: 700; box-shadow: 0 4px 18px rgba(255,106,0,.3); transition: filter .15s ease, transform .15s ease; }
-  .install button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .install code { font-family: var(--mono); font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 12px 18px; overflow-x: auto; max-width: 640px; display: block; }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 47px; height: 47px; border-radius: 999px; background: transparent; border: 1px solid var(--line); color: var(--accent); cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; flex: none; }
+  .icon-btn:hover { border-color: rgba(255,106,0,.55); background: rgba(255,106,0,.08); transform: translateY(-1px); }
+  .icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .icon-btn .i-done { display: none; fill: none; }
+  .icon-btn.done .i-copy { display: none; }
+  .icon-btn.done .i-done { display: inline; }
+  .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .ctas { margin-top: 24px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
   .btn { font-size: 15.5px; padding: 13px 28px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); transition: border-color .15s ease, background .15s ease, transform .15s ease; }
   .btn:hover { border-color: rgba(255,106,0,.55); background: rgba(255,106,0,.07); text-decoration: none; transform: translateY(-1px); }
-  .btn.primary { background: var(--grad); color: #140a02; font-weight: 700; border: 0; box-shadow: 0 6px 24px rgba(255,106,0,.32); }
-  .btn.primary:hover { filter: brightness(1.08); }
-  .btn:focus-visible, .install button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .trust { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 20px; letter-spacing: .3px; }
+  .btn.github { background: #fff; color: #0d1117; font-weight: 700; border: 0; }
+  .btn.github svg { width: 18px; height: 18px; fill: currentColor; margin-right: 9px; vertical-align: -3.5px; }
+  .btn.github:hover { background: #eaeaea; }
+  .btn:focus-visible, .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   section { padding: 44px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 24px; margin-bottom: 8px; letter-spacing: -0.3px; }
@@ -95,29 +100,28 @@
 
   <header class="hero">
     <img src="logo.png" alt="grace logo">
-    <p class="kicker" style="margin: 20px 0 0;">minimal Rust agent core · v0.4.2 · MIT</p>
-    <h1>The agent you can <em>audit.</em></h1>
-    <p class="sub">The agent engine is ~3,000 lines in <code>src/core/</code> and knows nothing
-    about the CLI, so you can read the whole loop in an afternoon. The invariants are in the
-    open: append-only streaming, bounded delegation, compression that never rewrites history,
-    and errors that always say why.</p>
+    <h1>One binary. <em>Any endpoint.</em> No accounts.</h1>
+    <p class="sub">A minimal agent core in Rust. Honest errors, bounded delegation,
+    and memory that never leaves your machine.</p>
     <div class="install">
       <code id="cmd">curl -fsSL https://amngrg0511.github.io/grace/install.sh | sh</code>
-      <button onclick="copyCmd(this)">copy</button>
+      <button class="icon-btn" onclick="copyCmd(this)" aria-label="copy install command" title="copy">
+        <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+        <svg class="i-done" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
     </div>
     <div class="ctas">
-      <a class="btn primary" href="https://github.com/AmnGrg0511/grace#quick-start">get started</a>
-      <a class="btn" href="https://github.com/AmnGrg0511/grace">read the source</a>
+      <a class="btn github" href="https://github.com/AmnGrg0511/grace">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
     </div>
-    <p class="trust">599 tests · clippy clean with -D warnings · forbid(unsafe_code) · one static musl binary</p>
   </header>
 
   <section id="loop">
     <span class="kicker">The whole engine</span>
     <h2>One loop. Bounded. Honest.</h2>
-    <p class="lead">Grace runs a ReAct loop with a hard iteration budget as the only
-    guaranteed termination condition. Errors are never swallowed: an empty or failed
-    answer always says why.</p>
+    <p class="lead">One loop, one budget. Silence is a bug: an empty or failed answer always says why.</p>
 <pre class="ascii">
 <span class="hl">Your prompt</span>
    │
@@ -134,25 +138,25 @@
     <span class="kicker">What it does</span>
     <h2>Small core, real capabilities</h2>
     <div class="grid">
-      <div class="card"><h3><span>01</span>Corporate gateway support</h3>
-        <p>Runs behind tier-gated enterprise gateways: model lists that 402, custom context windows, proxies that intercept TLS, OAuth flows with expired tokens. Built against a real one, not just public APIs.</p></div>
-      <div class="card"><h3><span>02</span>Vendor-neutral transport</h3>
-        <p>Any OpenAI-compatible endpoint: OpenAI, OpenRouter, Ollama, vLLM, GitHub Copilot. Switch providers mid-chat without restarting.</p></div>
+      <div class="card"><h3><span>01</span>Corporate gateways</h3>
+        <p>Tier-gated model lists, intercepting proxies, custom context windows. Built against a real one.</p></div>
+      <div class="card"><h3><span>02</span>Any endpoint</h3>
+        <p>OpenAI, OpenRouter, Ollama, vLLM, Copilot. Swap mid-chat, no restart.</p></div>
       <div class="card"><h3><span>03</span>Bounded delegation</h3>
-        <p>Sub-agents get their own iteration budget and a clean history. Nesting is capped at depth 3, so runaway recursion terminates structurally.</p></div>
-      <div class="card"><h3><span>04</span>Structural compression</h3>
-        <p>Fires at 75% of the model's real context window. Tool-call pairs are never split, history is never rewritten, the elision is always visible.</p></div>
-      <div class="card"><h3><span>05</span>Memory &amp; recall</h3>
-        <p>SQLite-backed durable facts plus FTS5 search over past sessions. Injected pre-flight when there is genuine keyword overlap. No embeddings, no cloud.</p></div>
-      <div class="card"><h3><span>06</span>Skills &amp; plugins</h3>
-        <p>Drop a SKILL.md or an executable tool into <code>~/.grace/</code> and it works, no rebuild. Skills load on demand, so unused ones cost zero tokens.</p></div>
+        <p>Sub-agents with their own budget. Recursion ends structurally, at depth 3.</p></div>
+      <div class="card"><h3><span>04</span>Honest compression</h3>
+        <p>Drop the middle, mark the gap. History is never rewritten.</p></div>
+      <div class="card"><h3><span>05</span>Local memory</h3>
+        <p>SQLite facts, FTS5 over past sessions. Nothing leaves your machine.</p></div>
+      <div class="card"><h3><span>06</span>Skills on demand</h3>
+        <p>Drop a file, get a skill. Unused skills cost nothing.</p></div>
     </div>
   </section>
 
   <section id="demo">
     <span class="kicker">Real output</span>
     <h2>Delegation, as it actually renders</h2>
-    <p class="lead">One prompt, a delegated subtask with its own budget, and the parent keeping its rounds to react.</p>
+    <p class="lead">Real output, not a mockup.</p>
     <div class="term">
       <div class="bar"><i></i><i></i><i></i><span>grace — chat</span></div>
 <pre>
@@ -167,13 +171,13 @@
 
   <section id="honest">
     <span class="kicker">By design</span>
-    <h2>What grace does not have</h2>
+    <h2>What it doesn't do</h2>
     <ul class="goals">
       <li><b>No multi-provider fallback.</b> Compose behind <code>ProviderTransport</code> if you need it.</li>
-      <li><b>No async runtime.</b> A single-user CLI does not need one; blocking I/O keeps the control flow readable.</li>
-      <li><b>No TUI.</b> CLI first. A TUI would be a layer on top of <code>AgentEvent</code>.</li>
-      <li><b>No real sandboxing.</b> Allow-lists only. Use a container or VM for untrusted models.</li>
-      <li><b>No summarizing compression.</b> Compression is structural: drop the middle, mark the gap. History is never rewritten.</li>
+      <li><b>No async runtime.</b> Blocking I/O keeps the control flow readable.</li>
+      <li><b>No TUI.</b> CLI first.</li>
+      <li><b>No sandboxing promises.</b> Allow-lists only. Use a container for untrusted models.</li>
+      <li><b>No LLM-written history.</b> Compression drops and marks. It never rewrites.</li>
     </ul>
   </section>
 
@@ -187,7 +191,7 @@
 <script>
 function copyCmd(btn) {
   var cmd = document.getElementById('cmd').textContent.trim();
-  var done = function () { btn.textContent = 'copied'; setTimeout(function () { btn.textContent = 'copy'; }, 1600); };
+  var done = function () { btn.classList.add('done'); setTimeout(function () { btn.classList.remove('done'); }, 1600); };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(cmd).then(done, function () { fallback(); });
   } else { fallback(); }
