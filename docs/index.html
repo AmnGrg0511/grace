@@ -153,6 +153,7 @@
   .lead.small { font-size: 13.5px; margin-top: 14px; }
   .demo-mobile { display: none; }
   @media (max-width: 640px) {
+    .wordmark, .install, #loop, #demo, #div-loop, #div-demo { display: none; }
     nav { gap: 10px; padding: 10px 0; }
     nav .brand { font-size: 14.5px; }
     nav .right { gap: 5px; }
@@ -235,7 +236,7 @@
     <p class="label">speaks to any OpenAI-compatible endpoint</p>
     <p class="list">OpenAI<i>·</i>OpenRouter<i>·</i>GitHub Copilot<i>·</i>Ollama<i>·</i>vLLM<i>·</i>LM Studio<i>·</i>your gateway</p>
   </div>
-  <div class="divider" aria-hidden="true"></div>
+  <div class="divider" aria-hidden="true" id="div-loop"></div>
 
   <section id="loop" class="reveal">
     <span class="kicker">The whole engine</span>
@@ -274,7 +275,7 @@
     </div>
   </section>
 
-  <div class="divider" aria-hidden="true"></div>
+  <div class="divider" aria-hidden="true" id="div-demo"></div>
 
   <section id="demo" class="reveal">
     <span class="kicker">Real output</span>
