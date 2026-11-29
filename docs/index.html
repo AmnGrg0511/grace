@@ -52,6 +52,7 @@
   h2::after { content: ""; display: block; width: 54px; height: 3px; border-radius: 2px; background: var(--grad); margin-top: 10px; }
 
   .hero { text-align: center; padding: 72px 0 56px; background: radial-gradient(720px 340px at 50% 0%, rgba(255,106,0,.13), transparent 72%); }
+  pre { font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace; }
   .wordmark { font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace; font-size: clamp(9px, 2.5vw, 16px); line-height: 1.12; letter-spacing: 0; font-variant-ligatures: none; text-align: left; display: inline-block; margin-bottom: 22px; overflow-x: auto; max-width: 100%; }
   .wm-dim { color: #6a6f78; }
   .wm-hot { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -81,7 +82,7 @@
   .lead { color: var(--muted); margin-bottom: 26px; max-width: 640px; }
   .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; display: block; margin-bottom: 10px; }
 
-  pre.ascii { font-family: var(--mono); font-size: 13.5px; line-height: 1.55; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; overflow-x: auto; color: var(--text); }
+  pre.ascii { font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.55; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; overflow-x: auto; color: var(--text); }
   pre.ascii .hl { color: var(--accent); }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -97,7 +98,7 @@
   .term .bar { display: flex; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: #12141a; }
   .term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #2c313a; display: block; }
   .term .bar span { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .term pre { font-family: var(--mono); font-size: 13.5px; line-height: 1.6; padding: 20px 22px; overflow-x: auto; color: var(--text); }
+  .term pre { font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.6; padding: 20px 22px; overflow-x: auto; color: var(--text); }
   .dim { color: var(--muted); } .accent { color: var(--accent); }
 
   ul.goals { list-style: none; padding: 0; }
@@ -150,25 +151,29 @@
   h2 .anchor { opacity: 0; margin-left: 10px; color: var(--accent-dim); text-decoration: none; font-family: var(--mono); font-weight: 400; font-size: 15px; }
   h2:hover .anchor { opacity: 1; }
   .lead.small { font-size: 13.5px; margin-top: 14px; }
+  .demo-mobile { display: none; }
   @media (max-width: 640px) {
     nav { gap: 10px; padding: 10px 0; }
     nav .brand { font-size: 14.5px; }
-    nav .right { gap: 4px; max-width: calc(100% - 92px); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-    nav .right::-webkit-scrollbar { display: none; }
-    nav .right a { padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+    nav .right { gap: 5px; }
+    nav .right a:first-child { display: none; }
+    nav .right a { padding: 9px 11px; font-size: 12.5px; white-space: nowrap; }
     .hero { padding: 42px 0 34px; }
     .hero h1 { font-size: clamp(26px, 7.6vw, 30px); }
     .hero p.sub { font-size: 15.5px; margin-bottom: 24px; }
-    .wordmark { font-size: 9px; }
+    .wordmark { font-size: 13px; }
     .install { gap: 8px; }
-    .install code { font-size: 12.5px; padding: 11px 14px; max-width: calc(100% - 52px); }
+    .install code { font-size: 11.5px; padding: 11px 14px; max-width: calc(100% - 52px); -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
     .icon-btn { width: 42px; height: 42px; }
     .strip { padding: 18px 0 4px; }
     .strip .list { font-size: 12.5px; line-height: 2; }
     .strip .list i { padding: 0 5px; }
     section { padding: 32px 0; }
     .lead { font-size: 15px; }
-    .term pre { font-size: 10.5px; line-height: 1.5; padding: 14px 14px; }
+    .demo-desktop { display: none; }
+    .demo-mobile { display: block; }
+    .term pre { font-size: 12.5px; line-height: 1.5; padding: 14px; }
+    pre.ascii { font-size: 9.5px; padding: 12px 8px; }
     .dl { grid-template-columns: 1fr; }
     table.fit, table.fit tr, table.fit td { display: block; }
     table.fit th { display: none; }
@@ -276,10 +281,20 @@
     <p class="lead">Real output, not a mockup.</p>
     <div class="term">
       <div class="bar"><i></i><i></i><i></i><span>grace — chat</span></div>
-<pre>
+<pre class="demo-desktop">
 <span class="dim">&gt;</span> Audit every module for missing error handling, then fix main.rs
 
   <span class="accent">&#8674; delegating (budget 25):</span> audit every module for missing error handling
+      <span class="dim">&#183; sub-agent done after 11 iterations</span>
+  <span class="accent">&#9679;</span> edit(src/main.rs)
+</pre>
+<pre class="demo-mobile">
+<span class="dim">&gt;</span> Audit every module for missing
+  error handling, then fix main.rs
+
+  <span class="accent">&#8674; delegating (budget 25):</span>
+    audit every module for missing
+    error handling
       <span class="dim">&#183; sub-agent done after 11 iterations</span>
   <span class="accent">&#9679;</span> edit(src/main.rs)
 </pre>
