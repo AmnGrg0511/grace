@@ -39,6 +39,15 @@ pub fn is_copilot_endpoint(base_url: &str) -> bool {
 /// below) is the actual fix.
 const TOKEN_EXCHANGE_URL: &str = "https://api.github.com/copilot_internal/v2/token";
 
+/// Every GitHub-facing request needs a User-Agent: GitHub's API rejects
+/// header-less requests with 403 "Request forbidden by administrative rules",
+/// which is indistinguishable from an auth failure to the caller. reqwest
+/// sends no default UA, so every Copilot client gets one here.
+fn copilot_client() -> reqwest::blocking::ClientBuilder {
+    reqwest::blocking::Client::builder()
+        .user_agent(concat!("grace/", env!("CARGO_PKG_VERSION")))
+}
+
 /// GitHub Copilot OAuth device flow response.
 #[derive(Deserialize)]
 struct DeviceCodeResponse {
@@ -94,7 +103,9 @@ pub fn get_or_create_token() -> Result<String> {
 }
 
 fn start_device_flow() -> Result<DeviceCodeResponse> {
-    let resp = reqwest::blocking::Client::new()
+    let resp = copilot_client()
+        .build()
+        .unwrap_or_default()
         .post("https://github.com/login/device/code")
         .header("Accept", "application/json")
         .form(&[("client_id", "Iv1.b507a08c87ecfe98"), ("scope", "copilot")])
@@ -107,7 +118,9 @@ fn poll_token(device_code: &str) -> Result<String> {
     let max_attempts = 120; // 10 minutes max
     for attempt in 0..max_attempts {
         std::thread::sleep(Duration::from_secs(5));
-        let resp = reqwest::blocking::Client::new()
+        let resp = copilot_client()
+            .build()
+            .unwrap_or_default()
             .post("https://github.com/login/oauth/access_token")
             .header("Accept", "application/json")
             .form(&[
@@ -210,7 +223,7 @@ fn parse_copilot_models(value: &Value) -> Result<Vec<ModelInfo>> {
 /// flat shape most OpenAI-compatible providers use, so this can't share
 /// `HttpTransport::list_models` — kept here since it's Copilot-specific.
 fn fetch_models(token: &str) -> Result<Vec<ModelInfo>> {
-    let client = reqwest::blocking::Client::builder()
+    let client = copilot_client()
         .timeout(Duration::from_secs(15))
         .build()
         .map_err(|e| AgentError::Transport(format!("HTTP client error: {e}")))?;
@@ -260,7 +273,9 @@ fn now_unix() -> u64 {
 /// accepts only briefly before every subsequent call 404s. Response shape:
 /// `{"token": "...", "expires_at": <unix_secs>, ...}`.
 fn exchange_for_session_token(oauth_token: &str) -> Result<SessionToken> {
-    let resp = reqwest::blocking::Client::new()
+    let resp = copilot_client()
+        .build()
+        .unwrap_or_default()
         .get(TOKEN_EXCHANGE_URL)
         .header("Authorization", format!("token {oauth_token}"))
         .header("Accept", "application/json")
@@ -272,7 +287,7 @@ fn exchange_for_session_token(oauth_token: &str) -> Result<SessionToken> {
         .map_err(|e| AgentError::Transport(format!("failed to read token exchange body: {e}")))?;
     if !status.is_success() {
         return Err(AgentError::Config(format!(
-            "Copilot session-token exchange returned {status}: the OAuth token is likely \
+            "Copilot session-token exchange returned {status}: the OAuth token may be \
              stale or revoked; delete GITHUB_COPILOT_TOKEN from ~/.grace/.env and re-run to \
              re-authenticate. Raw: {}",
             truncate_utf8(&text, 300)
@@ -312,7 +327,7 @@ pub struct CopilotTransport {
 
 impl CopilotTransport {
     pub fn new(oauth_token: impl Into<String>, model: impl Into<String>) -> Self {
-        let client = reqwest::blocking::Client::builder()
+        let client = copilot_client()
             .connect_timeout(Duration::from_secs(10))
             .timeout(Duration::from_secs(60))
             .build()
@@ -329,7 +344,7 @@ impl CopilotTransport {
     /// Override the per-request timeout (default 60 s), mirroring
     /// `HttpTransport::with_request_timeout`.
     pub fn with_request_timeout(mut self, secs: u64) -> Self {
-        self.client = reqwest::blocking::Client::builder()
+        self.client = copilot_client()
             .connect_timeout(Duration::from_secs(10))
             .timeout(crate::transport::http::request_timeout(Some(secs)))
             .build()
@@ -507,6 +522,48 @@ impl ProviderTransport for CopilotTransport {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn copilot_clients_send_a_user_agent_header() {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        let server = std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut buf = Vec::new();
+            // Read until the end of the request headers so nothing is missed
+            // to packet splits.
+            let mut chunk = [0u8; 1024];
+            loop {
+                let n = std::io::Read::read(&mut stream, &mut chunk).unwrap_or(0);
+                if n == 0 {
+                    break;
+                }
+                buf.extend_from_slice(&chunk[..n]);
+                if buf.windows(4).any(|w| w == b"\r\n\r\n") {
+                    break;
+                }
+            }
+            let req = String::from_utf8_lossy(&buf).to_string();
+            std::io::Write::write_all(
+                &mut stream,
+                b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}",
+            )
+            .unwrap();
+            req
+        });
+        let resp = copilot_client()
+            .build()
+            .unwrap()
+            .get(format!("http://{addr}/x"))
+            .send()
+            .unwrap();
+        assert!(resp.status().is_success());
+        let req = server.join().unwrap();
+        assert!(
+            req.to_ascii_lowercase().contains("user-agent: grace/"),
+            "GitHub 403s User-Agent-less requests, so every Copilot client must send one; got: {req}"
+        );
+    }
 
     #[test]
     fn copilot_reports_its_fixed_endpoint() {
