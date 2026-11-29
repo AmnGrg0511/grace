@@ -12,50 +12,54 @@
 <style>
   :root {
     --bg: #0b0c10; --panel: #14161c; --line: #23262e;
-    --text: #e8e6e3; --muted: #9aa0a6; --gold: #f2d21f; --gold-dim: #b89e17;
+    --text: #e8e6e3; --muted: #9aa0a6;
+    --accent: #ff6a00; --accent-dim: #b35600;
+    --grad: linear-gradient(100deg, #ffb14a, #ff5e00);
     --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
-  a { color: var(--gold); text-decoration: none; }
+  a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  body::before { content: ""; display: block; height: 3px; background: var(--grad); }
 
   nav { display: flex; align-items: center; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--line); }
   nav .brand { font-family: var(--mono); font-weight: 700; color: var(--text); }
   nav .right { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
   nav .right a { color: var(--muted); }
-  nav .right a:hover { color: var(--gold); text-decoration: none; }
+  nav .right a:hover { color: var(--accent); text-decoration: none; }
 
-  .hero { text-align: center; padding: 72px 0 56px; }
+  .hero { text-align: center; padding: 72px 0 56px; background: radial-gradient(720px 340px at 50% 0%, rgba(255,106,0,.13), transparent 72%); }
   .hero img { width: 96px; height: 96px; border-radius: 18px; }
   .hero h1 { font-size: clamp(30px, 5.5vw, 46px); line-height: 1.15; margin: 22px 0 14px; letter-spacing: -0.5px; }
-  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p.sub { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0 auto 30px; }
   .install { display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .install code { font-family: var(--mono); font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; overflow-x: auto; max-width: 640px; display: block; }
-  .install button { font-family: var(--mono); font-size: 13px; background: var(--gold); color: #111; border: 0; border-radius: 8px; padding: 12px 14px; cursor: pointer; font-weight: 600; }
-  .install button:hover { background: #fff; }
+  .install button { font-family: var(--mono); font-size: 13px; background: var(--grad); color: #140a02; border: 0; border-radius: 8px; padding: 12px 14px; cursor: pointer; font-weight: 600; }
+  .install button:hover { filter: brightness(1.12); }
   .ctas { margin-top: 22px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
   .btn { font-size: 15px; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); }
-  .btn:hover { border-color: var(--gold-dim); text-decoration: none; }
-  .btn.primary { background: var(--gold); color: #111; font-weight: 600; border: 0; }
-  .btn.primary:hover { background: #fff; }
+  .btn:hover { border-color: var(--accent-dim); text-decoration: none; }
+  .btn.primary { background: var(--grad); color: #140a02; font-weight: 600; border: 0; }
+  .btn.primary:hover { filter: brightness(1.08); text-decoration: none; }
 
   section { padding: 44px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 24px; margin-bottom: 8px; letter-spacing: -0.3px; }
   .lead { color: var(--muted); margin-bottom: 26px; max-width: 640px; }
-  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-dim); display: block; margin-bottom: 10px; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-dim); display: block; margin-bottom: 10px; }
 
   pre.ascii { font-family: var(--mono); font-size: 13.5px; line-height: 1.55; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; overflow-x: auto; color: var(--text); }
-  pre.ascii .hl { color: var(--gold); }
+  pre.ascii .hl { color: var(--accent); }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; transition: border-color .15s ease; }
+  .card:hover { border-color: rgba(255,106,0,.5); }
   .card h3 { font-size: 16px; margin-bottom: 8px; }
-  .card h3 span { color: var(--gold-dim); font-family: var(--mono); font-size: 13px; margin-right: 8px; }
+  .card h3 span { color: var(--accent-dim); font-family: var(--mono); font-size: 13px; margin-right: 8px; }
   .card p { color: var(--muted); font-size: 14.5px; }
 
   .term { background: #0e1015; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
@@ -63,7 +67,7 @@
   .term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #2c313a; display: block; }
   .term .bar span { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
   .term pre { font-family: var(--mono); font-size: 13.5px; line-height: 1.6; padding: 20px 22px; overflow-x: auto; color: var(--text); }
-  .dim { color: var(--muted); } .gold { color: var(--gold); }
+  .dim { color: var(--muted); } .accent { color: var(--accent); }
 
   ul.goals { list-style: none; padding: 0; }
   ul.goals li { padding: 9px 0; border-bottom: 1px dashed var(--line); color: var(--muted); font-size: 15px; }
@@ -149,9 +153,9 @@
 <pre>
 <span class="dim">&gt;</span> Audit every module for missing error handling, then fix main.rs
 
-  <span class="gold">⇢ delegating (budget 25):</span> audit every module for missing error handling
+  <span class="accent">⇢ delegating (budget 25):</span> audit every module for missing error handling
       <span class="dim">· sub-agent done after 11 iterations</span>
-  <span class="gold">●</span> edit(src/main.rs)
+  <span class="accent">●</span> edit(src/main.rs)
 </pre>
     </div>
   </section>
