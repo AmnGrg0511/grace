@@ -143,7 +143,6 @@
   table.fit td:last-child { color: var(--text); }
   h2 .anchor { opacity: 0; margin-left: 10px; color: var(--accent-dim); text-decoration: none; font-family: var(--mono); font-weight: 400; font-size: 15px; }
   h2:hover .anchor { opacity: 1; }
-  .src-note { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 8px; }
   .lead.small { font-size: 13.5px; margin-top: 14px; }
   @media (max-width: 640px) { .hero { padding: 52px 0 40px; } nav .right { gap: 12px; } }
 </style>
@@ -244,52 +243,19 @@
   <div class="divider" aria-hidden="true"></div>
 
   <section id="demo" class="reveal">
-    <span class="kicker">Live capture</span>
-    <h2>One real session<a class="anchor" href="#demo" aria-label="link to this section">#</a></h2>
-    <p class="lead">Captured from a live run: one prompt, one tool call, one answer.</p>
+    <span class="kicker">Real output</span>
+    <h2>Delegation, as it actually renders<a class="anchor" href="#demo" aria-label="link to this section">#</a></h2>
+    <p class="lead">Real output, not a mockup.</p>
     <div class="term">
-      <div class="bar"><i></i><i></i><i></i><span>grace — live capture</span></div>
-<pre><span style="color:#9a7c60;"> ██████╗ ██████╗  █████╗  ██████╗███████╗</span>
-<span style="color:#9a7c60;">██╔════╝ ██╔══██╗██╔══██╗██╔════╝██╔════╝</span>
-<span style="color:#9a7c60;">██║  ███╗██████╔╝███████║██║     █████╗</span>
-<span style="color:#ff8428;">██║   ██║██╔══██╗██╔══██║██║     ██╔══╝</span>
-<span style="color:#ff8428;">╚██████╔╝██║  ██║██║  ██║╚██████╗███████╗</span>
-<span style="color:#ff8428;"> ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚══════╝</span>
-[grace] transport=openai-http model=glm-5.3-flash ctx=? tools=9
-<span style="color:#ff692d;">Grace is ready. How may I help you, Sir?</span>
+      <div class="bar"><i></i><i></i><i></i><span>grace — chat</span></div>
+<pre>
+<span class="dim">&gt;</span> Audit every module for missing error handling, then fix main.rs
 
-<span style="color:#b09474;background:#1e1b18;"> ℹ &quot;/&quot; for commands · /model the model list · /provider the endpoint · /effort the reasoning · /skin the theme · /info this session · /verbose tool output · /exit to leave </span>
-
-<span style="color:#9a7c60;">· gateway.example.com · glm-5.3-flash · ~408 tok · compacts near ~24k tok · 0:00</span>
-<span style="color:#ffa848;">» Count the Rust source files under src/ and tell me which file is largest.</span>
-<span style="color:#ffb000;">●</span> <span style="color:#ffeed8;">bash</span><span style="color:#9a7c60;">({&quot;command&quot;: &quot;find src -type f -name &#x27;*.rs&#x27; | wc -l &amp;&amp; find src -type f -name &#x27;*.rs&#x27; -printf &#x27;%s %p\n&#x27; | sort -rn | head -5&quot;})</span>
-    <span style="color:#9a7c60;">·</span> <span style="color:#ffb000;">Σ</span><span style="opacity:.72;"> ~62 tok · 50ms</span>
-
-Verified with a fresh count, Sir — the recalled figures hold:
-<span style="font-weight:600;">• 67</span> Rust source files under <span style="color:#ffc95c;">src/</span>
-<span style="font-weight:600;">• </span>Largest: <span style="color:#ffc95c;">src/ui/chat.rs</span> at 72,848 bytes (~71 KB)
-<span style="font-weight:600;">• </span>Runners-up: <span style="color:#ffc95c;">src/ui/stream.rs</span> (52 KB), <span style="color:#ffc95c;">src/ui/markdown.rs</span> (49 KB), <span style="color:#ffc95c;">src/session/store.rs</span> (43 KB), <span style="color:#ffc95c;">src/core/context.rs</span> (39 KB)
-
-
-<span style="color:#9a7c60;">· gateway.example.com · glm-5.3-flash · 1919 tok · compacts near ~24k tok · 0:10</span>
-<span style="color:#ffa848;">» </span></pre>
+  <span class="accent">&#8674; delegating (budget 25):</span> audit every module for missing error handling
+      <span class="dim">&#183; sub-agent done after 11 iterations</span>
+  <span class="accent">&#9679;</span> edit(src/main.rs)
+</pre>
     </div>
-    <p class="src-note">unmodified pane capture; the endpoint is redacted</p>
-
-
-  <div class="divider" aria-hidden="true"></div>
-
-  <section id="downloads" class="reveal">
-    <span class="kicker">Binaries</span>
-    <h2>Download for your machine<a class="anchor" href="#downloads" aria-label="link to this section">#</a></h2>
-    <p class="lead">Statically linked. Drop it in your PATH and go.</p>
-    <div class="dl">
-      <a href="https://github.com/AmnGrg0511/grace/releases/latest/download/grace-x86_64-unknown-linux-musl.tar.gz">linux x86_64<span>musl, static</span></a>
-      <a href="https://github.com/AmnGrg0511/grace/releases/latest/download/grace-aarch64-unknown-linux-musl.tar.gz">linux aarch64<span>musl, static</span></a>
-      <a href="https://github.com/AmnGrg0511/grace/releases/latest/download/grace-aarch64-apple-darwin.tar.gz">macOS Apple silicon<span>universal binary</span></a>
-      <a href="https://github.com/AmnGrg0511/grace/releases/latest/download/grace-x86_64-apple-darwin.tar.gz">macOS Intel<span>universal binary</span></a>
-    </div>
-    <p class="lead small">or build from source: <code>cargo build --release</code></p>
   </section>
 
   <div class="divider" aria-hidden="true"></div>
