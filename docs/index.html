@@ -151,7 +151,6 @@
   h2 .anchor { opacity: 0; margin-left: 10px; color: var(--accent-dim); text-decoration: none; font-family: var(--mono); font-weight: 400; font-size: 15px; }
   h2:hover .anchor { opacity: 1; }
   .lead.small { font-size: 13.5px; margin-top: 14px; }
-  .demo-mobile { display: none; }
   @media (max-width: 640px) {
     .wordmark, .install, #loop, #demo, #div-loop, #div-demo { display: none; }
     nav { gap: 10px; padding: 10px 0; }
@@ -162,20 +161,12 @@
     .hero { padding: 42px 0 34px; }
     .hero h1 { font-size: clamp(26px, 7.6vw, 30px); }
     .hero p.sub { font-size: 15.5px; margin-bottom: 24px; }
-    .wordmark { font-size: 13px; }
-    .install { gap: 8px; }
-    .install code { font-size: 12px; padding: 11px 14px; max-width: calc(100% - 52px); -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
-    .icon-btn { width: 42px; height: 42px; }
     .strip { padding: 18px 0 4px; }
     .strip .list { font-size: 12.5px; line-height: 2; }
     .strip .list i { padding: 0 5px; }
     .strip .label { font-size: 12px; }
     section { padding: 32px 0; }
     .lead { font-size: 15px; }
-    .demo-desktop { display: none; }
-    .demo-mobile { display: block; }
-    .term pre { font-size: 12.5px; line-height: 1.5; padding: 14px; }
-    pre.ascii { font-size: 9.5px; padding: 12px 8px; }
     .dl { grid-template-columns: 1fr; }
     table.fit, table.fit tr, table.fit td { display: block; }
     table.fit th { display: none; }
@@ -283,20 +274,10 @@
     <p class="lead">Real output, not a mockup.</p>
     <div class="term">
       <div class="bar"><i></i><i></i><i></i><span>grace — chat</span></div>
-<pre class="demo-desktop">
+<pre>
 <span class="dim">&gt;</span> Audit every module for missing error handling, then fix main.rs
 
   <span class="accent">&#8674; delegating (budget 25):</span> audit every module for missing error handling
-      <span class="dim">&#183; sub-agent done after 11 iterations</span>
-  <span class="accent">&#9679;</span> edit(src/main.rs)
-</pre>
-<pre class="demo-mobile">
-<span class="dim">&gt;</span> Audit every module for missing
-  error handling, then fix main.rs
-
-  <span class="accent">&#8674; delegating (budget 25):</span>
-    audit every module for missing
-    error handling
       <span class="dim">&#183; sub-agent done after 11 iterations</span>
   <span class="accent">&#9679;</span> edit(src/main.rs)
 </pre>
