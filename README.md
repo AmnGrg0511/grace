@@ -3,7 +3,7 @@
 A minimal agent CLI in Rust. No framework, no async runtime, one binary, `#![forbid(unsafe_code)]`.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/AmnGrg0511/grace/master/scripts/install.sh | bash
+curl -fsSL https://amngrg0511.github.io/grace/install.sh | sh
 ```
 
 The script installs a statically linked musl binary. No Rust, Docker, or config required. Prebuilt binaries are on the [releases page](https://github.com/AmnGrg0511/grace/releases).
