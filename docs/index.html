@@ -20,17 +20,21 @@
   }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; padding-bottom: 54px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
   body::before { content: ""; display: block; height: 3px; background: var(--grad); }
 
-  nav { display: flex; align-items: center; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 22px; padding: 12px 0; border-bottom: 1px solid var(--line); background: rgba(11,12,16,.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
   nav .brand { font-family: var(--mono); font-weight: 700; color: var(--text); }
-  nav .right { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
-  nav .right a { color: var(--muted); }
-  nav .right a:hover { color: var(--accent); text-decoration: none; }
+  nav .right { margin-left: auto; display: flex; gap: 6px; font-size: 14px; }
+  nav .right a { color: var(--muted); padding: 7px 13px; border-radius: 999px; transition: color .15s ease, background .15s ease; }
+  nav .right a:hover { color: var(--text); background: rgba(255,106,0,.09); text-decoration: none; }
+  nav .right a.gh { display: inline-flex; align-items: center; gap: 7px; }
+  nav .right a.gh svg { width: 15px; height: 15px; fill: currentColor; }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 68px; }
 
   .hero { text-align: center; padding: 72px 0 56px; background: radial-gradient(720px 340px at 50% 0%, rgba(255,106,0,.13), transparent 72%); }
   .hero img { width: 96px; height: 96px; border-radius: 18px; }
@@ -80,8 +84,16 @@
   ul.goals li { padding: 9px 0; border-bottom: 1px dashed var(--line); color: var(--muted); font-size: 15px; }
   ul.goals li b { color: var(--text); font-weight: 600; }
 
-  footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
-  footer .right { margin-left: auto; }
+  footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(11,12,16,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+  .fwrap { max-width: 960px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; gap: 16px; }
+  .fbrand { font-family: var(--mono); font-weight: 700; }
+  .flic { color: var(--muted); font-size: 12.5px; }
+  .finstall { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow-x: auto; max-width: 46vw; }
+  .fright { margin-left: auto; display: flex; gap: 16px; align-items: center; }
+  .fright a { color: var(--muted); font-size: 13.5px; }
+  .fright a:hover { color: var(--accent); text-decoration: none; }
+  .fgh svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+  @media (max-width: 760px) { .finstall, .flic { display: none; } }
 
   @media (max-width: 640px) { .hero { padding: 52px 0 40px; } nav .right { gap: 12px; } }
 </style>
@@ -92,9 +104,13 @@
   <nav>
     <span class="brand">grace</span>
     <span class="right">
-      <a href="#loop">how it works</a>
-      <a href="#features">features</a>
-      <a href="https://github.com/AmnGrg0511/grace">GitHub</a>
+      <a href="#loop">the loop</a>
+      <a href="#features">capabilities</a>
+      <a href="research.html">research</a>
+      <a class="gh" href="https://github.com/AmnGrg0511/grace">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
     </span>
   </nav>
 
@@ -115,6 +131,7 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
       </a>
+      <a class="btn ghost" href="research.html">the research</a>
     </div>
   </header>
 
@@ -182,9 +199,17 @@
   </section>
 
   <footer>
-    <span>MIT OR Apache-2.0</span>
-    <span>Written by Aman Garg</span>
-    <span class="right"><a href="https://github.com/AmnGrg0511/grace">source</a> · <a href="https://github.com/AmnGrg0511/grace/releases">releases</a></span>
+    <div class="fwrap">
+      <span class="fbrand">grace</span>
+      <span class="flic">MIT · Apache-2.0</span>
+      <code class="finstall">curl -fsSL https://amngrg0511.github.io/grace/install.sh | sh</code>
+      <span class="fright">
+        <a href="research.html">research</a>
+        <a class="fgh" href="https://github.com/AmnGrg0511/grace" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </span>
+    </div>
   </footer>
 
 </div>
