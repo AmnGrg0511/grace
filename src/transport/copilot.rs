@@ -115,6 +115,12 @@ pub fn get_or_create_token() -> Result<String> {
             crate::config::env::env_file_path().display()
         );
     }
+    // Make the token visible to this process immediately. The .env loader
+    // ran at startup, long before this mint existed, so a later
+    // get_or_create_token in the SAME session (e.g. /model switching away
+    // from Copilot and back) would otherwise miss the file and re-run the
+    // browser flow.
+    std::env::set_var("GITHUB_COPILOT_TOKEN", &token);
     Ok(token)
 }
 
@@ -133,7 +139,13 @@ fn start_device_flow() -> Result<DeviceCodeResponse> {
 fn poll_token(device_code: &str) -> Result<String> {
     let max_attempts = 120; // 10 minutes max
     for attempt in 0..max_attempts {
-        std::thread::sleep(Duration::from_secs(5));
+        // The REPL's Ctrl-C handler latches the shared flag; a plain sleep
+        // would ignore it and pin the user here for up to 10 minutes.
+        if crate::util::interrupt::sleep_interruptibly(Duration::from_secs(5)) {
+            return Err(AgentError::Transport(
+                "Copilot authorization cancelled by Ctrl-C".to_string(),
+            ));
+        }
         let resp = copilot_client()
             .build()
             .unwrap_or_default()
@@ -593,6 +605,21 @@ mod tests {
     fn copilot_reports_its_fixed_endpoint() {
         let t = CopilotTransport::new("tok", "gpt-4o");
         assert_eq!(t.current_base_url().as_deref(), Some(BASE_URL));
+    }
+
+    #[test]
+    fn a_persisted_token_is_returned_without_the_device_flow() {
+        // The path a mid-session /model switch-back takes after the mint
+        // set the var: the token must be trusted, not re-authorized.
+        let _lock = crate::util::test_support::env_guard();
+        let saved = std::env::var("GITHUB_COPILOT_TOKEN").ok();
+        std::env::set_var("GITHUB_COPILOT_TOKEN", "test-token");
+        let token = get_or_create_token().unwrap();
+        match saved {
+            Some(v) => std::env::set_var("GITHUB_COPILOT_TOKEN", v),
+            None => std::env::remove_var("GITHUB_COPILOT_TOKEN"),
+        }
+        assert_eq!(token, "test-token");
     }
 
     #[test]
