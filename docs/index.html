@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>grace — a minimal agent core</title>
-<meta name="description" content="A minimal Rust ReAct agent core. One static binary, no framework, no async runtime. The loop fits in your head.">
-<meta property="og:title" content="grace — a minimal agent core">
-<meta property="og:description" content="~25,000 lines of Rust. No framework. No async runtime. One static binary you can read end to end.">
+<meta name="description" content="A minimal Rust ReAct agent core. The agent engine is ~3,000 lines you can audit; invariants in the open, 599 tests, one static binary. Runs on any OpenAI-compatible endpoint, including corporate gateways.">
+<meta property="og:title" content="grace — the agent you can audit">
+<meta property="og:description" content="The agent engine is ~3,000 lines and knows nothing about the CLI. Invariants in the open, 599 tests, one static binary. Built for corporate gateways and any OpenAI-compatible endpoint.">
 <meta property="og:image" content="logo.png">
 <link rel="icon" href="logo.png">
 <style>
@@ -38,14 +38,16 @@
   .hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p.sub { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0 auto 30px; }
   .install { display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .install code { font-family: var(--mono); font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; overflow-x: auto; max-width: 640px; display: block; }
-  .install button { font-family: var(--mono); font-size: 13px; background: var(--grad); color: #140a02; border: 0; border-radius: 8px; padding: 12px 14px; cursor: pointer; font-weight: 600; }
-  .install button:hover { filter: brightness(1.12); }
-  .ctas { margin-top: 22px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .btn { font-size: 15px; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); }
-  .btn:hover { border-color: var(--accent-dim); text-decoration: none; }
-  .btn.primary { background: var(--grad); color: #140a02; font-weight: 600; border: 0; }
-  .btn.primary:hover { filter: brightness(1.08); text-decoration: none; }
+  .install code { font-family: var(--mono); font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 12px 16px; overflow-x: auto; max-width: 640px; display: block; }
+  .install button { font-family: var(--mono); font-size: 13.5px; background: var(--grad); color: #140a02; border: 0; border-radius: 999px; padding: 13px 20px; cursor: pointer; font-weight: 700; box-shadow: 0 4px 18px rgba(255,106,0,.3); transition: filter .15s ease, transform .15s ease; }
+  .install button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .ctas { margin-top: 24px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { font-size: 15.5px; padding: 13px 28px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+  .btn:hover { border-color: rgba(255,106,0,.55); background: rgba(255,106,0,.07); text-decoration: none; transform: translateY(-1px); }
+  .btn.primary { background: var(--grad); color: #140a02; font-weight: 700; border: 0; box-shadow: 0 6px 24px rgba(255,106,0,.32); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn:focus-visible, .install button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .trust { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 20px; letter-spacing: .3px; }
 
   section { padding: 44px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 24px; margin-bottom: 8px; letter-spacing: -0.3px; }
@@ -93,10 +95,12 @@
 
   <header class="hero">
     <img src="logo.png" alt="grace logo">
-    <h1>A minimal agent core.<br>The loop <em>fits in your head.</em></h1>
-    <p class="sub">~25,000 lines of Rust. No framework, no async runtime, one static binary.
-    A ReAct agent you can read end to end, that runs against any OpenAI-compatible endpoint,
-    including corporate gateways.</p>
+    <p class="kicker" style="margin: 20px 0 0;">minimal Rust agent core · v0.4.2 · MIT</p>
+    <h1>The agent you can <em>audit.</em></h1>
+    <p class="sub">The agent engine is ~3,000 lines in <code>src/core/</code> and knows nothing
+    about the CLI, so you can read the whole loop in an afternoon. The invariants are in the
+    open: append-only streaming, bounded delegation, compression that never rewrites history,
+    and errors that always say why.</p>
     <div class="install">
       <code id="cmd">curl -fsSL https://amngrg0511.github.io/grace/install.sh | sh</code>
       <button onclick="copyCmd(this)">copy</button>
@@ -105,6 +109,7 @@
       <a class="btn primary" href="https://github.com/AmnGrg0511/grace#quick-start">get started</a>
       <a class="btn" href="https://github.com/AmnGrg0511/grace">read the source</a>
     </div>
+    <p class="trust">599 tests · clippy clean with -D warnings · forbid(unsafe_code) · one static musl binary</p>
   </header>
 
   <section id="loop">
@@ -129,10 +134,10 @@
     <span class="kicker">What it does</span>
     <h2>Small core, real capabilities</h2>
     <div class="grid">
-      <div class="card"><h3><span>01</span>Vendor-neutral transport</h3>
-        <p>Any OpenAI-compatible endpoint: OpenAI, OpenRouter, Ollama, vLLM, GitHub Copilot, corporate gateways. Switch providers mid-chat without restarting.</p></div>
-      <div class="card"><h3><span>02</span>Corporate gateway support</h3>
-        <p>Tier-gated model lists, custom context windows, proxy reality. Built against a real enterprise LLM gateway, not just public APIs.</p></div>
+      <div class="card"><h3><span>01</span>Corporate gateway support</h3>
+        <p>Runs behind tier-gated enterprise gateways: model lists that 402, custom context windows, proxies that intercept TLS, OAuth flows with expired tokens. Built against a real one, not just public APIs.</p></div>
+      <div class="card"><h3><span>02</span>Vendor-neutral transport</h3>
+        <p>Any OpenAI-compatible endpoint: OpenAI, OpenRouter, Ollama, vLLM, GitHub Copilot. Switch providers mid-chat without restarting.</p></div>
       <div class="card"><h3><span>03</span>Bounded delegation</h3>
         <p>Sub-agents get their own iteration budget and a clean history. Nesting is capped at depth 3, so runaway recursion terminates structurally.</p></div>
       <div class="card"><h3><span>04</span>Structural compression</h3>
