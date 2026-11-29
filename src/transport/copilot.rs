@@ -39,6 +39,22 @@ pub fn is_copilot_endpoint(base_url: &str) -> bool {
 /// below) is the actual fix.
 const TOKEN_EXCHANGE_URL: &str = "https://api.github.com/copilot_internal/v2/token";
 
+/// Copilot's IDE-auth endpoints require an editor identity on every call:
+/// without them they 400 with "missing Editor-Version header for IDE auth".
+/// These are the values GitHub's API is known to accept from third-party
+/// clients (the reference client is VS Code; copilot.vim sends its own editor
+/// but still this integration id). Pinned here so the whole contract lives in
+/// one place next to the User-Agent rule.
+const EDITOR_VERSION: &str = "vscode/1.99.2";
+const EDITOR_PLUGIN_VERSION: &str = "copilot-chat/0.27.0";
+const COPILOT_INTEGRATION_ID: &str = "vscode-chat";
+
+fn with_ide_headers(b: reqwest::blocking::RequestBuilder) -> reqwest::blocking::RequestBuilder {
+    b.header("Editor-Version", EDITOR_VERSION)
+        .header("Editor-Plugin-Version", EDITOR_PLUGIN_VERSION)
+        .header("Copilot-Integration-Id", COPILOT_INTEGRATION_ID)
+}
+
 /// Every GitHub-facing request needs a User-Agent: GitHub's API rejects
 /// header-less requests with 403 "Request forbidden by administrative rules",
 /// which is indistinguishable from an auth failure to the caller. reqwest
@@ -227,8 +243,7 @@ fn fetch_models(token: &str) -> Result<Vec<ModelInfo>> {
         .timeout(Duration::from_secs(15))
         .build()
         .map_err(|e| AgentError::Transport(format!("HTTP client error: {e}")))?;
-    let resp = client
-        .get(format!("{BASE_URL}/models"))
+    let resp = with_ide_headers(client.get(format!("{BASE_URL}/models")))
         .header("Authorization", format!("Bearer {token}"))
         .header("Accept", "application/json")
         .send()
@@ -402,9 +417,7 @@ impl ProviderTransport for CopilotTransport {
         // (clock skew, GitHub shortening the window under load) without
         // making every call pay for two round-trips in the common case.
         let mut token = self.valid_session_token()?;
-        let mut resp = self
-            .client
-            .post(format!("{BASE_URL}/chat/completions"))
+        let mut resp = with_ide_headers(self.client.post(format!("{BASE_URL}/chat/completions")))
             .bearer_auth(&token)
             .json(&body)
             .send()
@@ -412,13 +425,14 @@ impl ProviderTransport for CopilotTransport {
         if resp.status().as_u16() == 401 || resp.status().as_u16() == 404 {
             *self.session.borrow_mut() = None;
             token = self.valid_session_token()?;
-            resp = self
-                .client
-                .post(format!("{BASE_URL}/chat/completions"))
-                .bearer_auth(&token)
-                .json(&body)
-                .send()
-                .map_err(|e| AgentError::Transport(format!("Copilot request failed: {e}")))?;
+            resp = with_ide_headers(
+                self.client
+                    .post(format!("{BASE_URL}/chat/completions")),
+            )
+            .bearer_auth(&token)
+            .json(&body)
+            .send()
+            .map_err(|e| AgentError::Transport(format!("Copilot request failed: {e}")))?;
         }
         let status = resp.status();
         let text = resp
@@ -524,7 +538,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn copilot_clients_send_a_user_agent_header() {
+    fn copilot_requests_carry_the_ide_auth_headers() {
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         let addr = listener.local_addr().unwrap();
         let server = std::thread::spawn(move || {
@@ -551,18 +565,28 @@ mod tests {
             .unwrap();
             req
         });
-        let resp = copilot_client()
-            .build()
-            .unwrap()
-            .get(format!("http://{addr}/x"))
-            .send()
-            .unwrap();
+        let resp = with_ide_headers(
+            copilot_client()
+                .build()
+                .unwrap()
+                .get(format!("http://{addr}/x")),
+        )
+        .header("Authorization", "Bearer t")
+        .send()
+        .unwrap();
         assert!(resp.status().is_success());
-        let req = server.join().unwrap();
-        assert!(
-            req.to_ascii_lowercase().contains("user-agent: grace/"),
-            "GitHub 403s User-Agent-less requests, so every Copilot client must send one; got: {req}"
-        );
+        let req = server.join().unwrap().to_ascii_lowercase();
+        for expected in [
+            "user-agent: grace/",
+            "editor-version: vscode/",
+            "editor-plugin-version: copilot-chat/",
+            "copilot-integration-id: vscode-chat",
+        ] {
+            assert!(
+                req.contains(expected),
+                "Copilot's IDE-auth endpoints reject requests missing {expected}; got: {req}"
+            );
+        }
     }
 
     #[test]
