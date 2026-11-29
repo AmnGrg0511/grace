@@ -33,11 +33,12 @@ detect_platform() {
         aarch64|arm64) arch="aarch64" ;;
         *) error "Unsupported arch: $(uname -m)"; exit 1 ;;
     esac
-    # Use musl on Linux for better portability (no GLIBC version dependency)
+    # musl on Linux for portability (no GLIBC dependency). The darwin release
+    # assets have no -unknown/-gnu suffix: the triple is $arch-apple-darwin.
     if [[ "$os" == "linux" ]]; then
         echo "${arch}-unknown-${os}-musl"
     else
-        echo "${arch}-unknown-${os}-gnu"
+        echo "${arch}-apple-${os}"
     fi
 }
 
