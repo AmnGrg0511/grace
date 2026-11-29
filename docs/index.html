@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c10">
 <title>grace — one binary, any endpoint</title>
 <meta name="description" content="One binary. Any endpoint. No accounts. A minimal Rust agent core for your terminal — and your corporate gateway.">
 <meta property="og:title" content="grace — one binary, any endpoint">
@@ -35,7 +36,10 @@
   nav .right a.gh { display: inline-flex; align-items: center; gap: 7px; }
   nav .right a.gh svg { width: 15px; height: 15px; fill: currentColor; }
 
-  section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 68px; }
+  section { padding: 44px 0; scroll-margin-top: 68px; }
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,106,0,.45) 25%, rgba(255,106,0,.45) 75%, transparent); }
+  ::selection { background: rgba(255,106,0,.3); }
+  h2::after { content: ""; display: block; width: 54px; height: 3px; border-radius: 2px; background: var(--grad); margin-top: 10px; }
 
   .hero { text-align: center; padding: 72px 0 56px; background: radial-gradient(720px 340px at 50% 0%, rgba(255,106,0,.13), transparent 72%); }
   .wordmark { font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace; font-size: clamp(9px, 2.5vw, 16px); line-height: 1.12; letter-spacing: 0; font-variant-ligatures: none; text-align: left; display: inline-block; margin-bottom: 22px; overflow-x: auto; max-width: 100%; }
@@ -45,7 +49,7 @@
   .hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p.sub { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0 auto 30px; }
   .install { display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .install code { font-family: var(--mono); font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 12px 18px; overflow-x: auto; max-width: 640px; display: block; }
+  .install code { font-family: var(--mono); font-size: 14px; border: 1px solid transparent; border-radius: 999px; padding: 12px 18px; overflow-x: auto; max-width: 640px; display: block; background: linear-gradient(var(--panel), var(--panel)) padding-box, linear-gradient(100deg, rgba(255,177,74,.65), rgba(255,94,0,.65)) border-box; }
   .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 47px; height: 47px; border-radius: 999px; background: transparent; border: 1px solid var(--line); color: var(--accent); cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; flex: none; }
   .icon-btn:hover { border-color: rgba(255,106,0,.55); background: rgba(255,106,0,.08); transform: translateY(-1px); }
   .icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
@@ -65,13 +69,15 @@
   section { padding: 44px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 24px; margin-bottom: 8px; letter-spacing: -0.3px; }
   .lead { color: var(--muted); margin-bottom: 26px; max-width: 640px; }
-  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-dim); display: block; margin-bottom: 10px; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; display: block; margin-bottom: 10px; }
 
   pre.ascii { font-family: var(--mono); font-size: 13.5px; line-height: 1.55; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; overflow-x: auto; color: var(--text); }
   pre.ascii .hl { color: var(--accent); }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; transition: border-color .15s ease; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; transition: border-color .15s ease; position: relative; overflow: hidden; }
+  .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--grad); opacity: 0; transition: opacity .2s ease; }
+  .card:hover::before { opacity: 1; }
   .card:hover { border-color: rgba(255,106,0,.5); }
   .card h3 { font-size: 16px; margin-bottom: 8px; }
   .card h3 span { color: var(--accent-dim); font-family: var(--mono); font-size: 13px; margin-right: 8px; }
@@ -88,7 +94,26 @@
   ul.goals li { padding: 9px 0; border-bottom: 1px dashed var(--line); color: var(--muted); font-size: 15px; }
   ul.goals li b { color: var(--text); font-weight: 600; }
 
-  footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(11,12,16,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+  footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(11,12,16,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  footer::before { content: ""; display: block; height: 2px; background: linear-gradient(90deg, rgba(255,106,0,0), rgba(255,106,0,.7), rgba(255,106,0,0)); }
+
+  .strip { text-align: center; padding: 26px 0 4px; }
+  .strip .label { font-family: var(--mono); font-size: 11.5px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
+  .strip .list { font-family: var(--mono); font-size: 13.5px; color: #c9c7c3; margin-top: 10px; }
+  .strip .list i { color: var(--accent); font-style: normal; padding: 0 7px; }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0 20px; margin-bottom: 10px; }
+  details[open] { border-color: rgba(255,106,0,.35); }
+  details summary { cursor: pointer; padding: 15px 0; font-weight: 600; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; float: right; color: var(--accent); font-family: var(--mono); font-weight: 400; }
+  details[open] summary::after { content: "\2013"; }
+  details p { padding: 0 0 16px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+  }
   .fwrap { max-width: 960px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; gap: 16px; }
   .fbrand { font-family: var(--mono); font-weight: 700; color: var(--text); text-decoration: none; }
   .fbrand:hover { color: var(--accent); text-decoration: none; }
@@ -148,7 +173,13 @@
     </div>
   </header>
 
-  <section id="loop">
+  <div class="strip reveal">
+    <p class="label">speaks to any OpenAI-compatible endpoint</p>
+    <p class="list">OpenAI<i>·</i>OpenRouter<i>·</i>GitHub Copilot<i>·</i>Ollama<i>·</i>vLLM<i>·</i>LM Studio<i>·</i>your gateway</p>
+  </div>
+  <div class="divider" aria-hidden="true"></div>
+
+  <section id="loop" class="reveal">
     <span class="kicker">The whole engine</span>
     <h2>One loop. Bounded. Honest.</h2>
     <p class="lead">One loop, one budget. Silence is a bug: an empty or failed answer always says why.</p>
@@ -164,7 +195,9 @@
 </pre>
   </section>
 
-  <section id="features">
+  <div class="divider" aria-hidden="true"></div>
+
+  <section id="features" class="reveal">
     <span class="kicker">What it does</span>
     <h2>Small core, real capabilities</h2>
     <div class="grid">
@@ -183,7 +216,9 @@
     </div>
   </section>
 
-  <section id="demo">
+  <div class="divider" aria-hidden="true"></div>
+
+  <section id="demo" class="reveal">
     <span class="kicker">Real output</span>
     <h2>Delegation, as it actually renders</h2>
     <p class="lead">Real output, not a mockup.</p>
@@ -199,7 +234,9 @@
     </div>
   </section>
 
-  <section id="honest">
+  <div class="divider" aria-hidden="true"></div>
+
+  <section id="honest" class="reveal">
     <span class="kicker">By design</span>
     <h2>What it doesn't do</h2>
     <ul class="goals">
@@ -211,12 +248,40 @@
     </ul>
   </section>
 
+  <div class="divider" aria-hidden="true"></div>
+
+  <section id="faq" class="reveal">
+    <span class="kicker">Fair questions</span>
+    <h2>Asked before you did</h2>
+    <p class="lead">Short answers, no hedging.</p>
+    <details>
+      <summary>Where do my API keys live?</summary>
+      <p>In <code>~/.grace/.env</code>, mode 600, loaded at startup. Nothing is stored in the repo, the cloud, or your shell history.</p>
+    </details>
+    <details>
+      <summary>Does it work behind a corporate proxy?</summary>
+      <p>That is the design center: tier-gated model lists, custom context windows, TLS-intercepting proxies, mid-session provider swaps. Built against a real one.</p>
+    </details>
+    <details>
+      <summary>How does it stay small?</summary>
+      <p>The agent engine knows nothing about the CLI. Core capabilities are built-in; everything else is skills and plugins you can drop in without a rebuild.</p>
+    </details>
+    <details>
+      <summary>Why not just use one of the big harnesses?</summary>
+      <p>If you want a polished consumer experience tied to one vendor's models, you should. Grace is for reading your agent, running your own endpoints, and working where accounts and clouds don't reach.</p>
+    </details>
+  </section>
+
   <footer>
     <div class="fwrap">
       <a class="fbrand" href="#" onclick="toTop(event)">grace</a>
       <span class="flic">MIT · Apache-2.0</span>
       <code class="finstall">curl -fsSL https://amngrg0511.github.io/grace/install.sh | sh</code>
       <span class="fright">
+        <a href="https://github.com/AmnGrg0511/grace">source</a>
+        <a href="https://github.com/AmnGrg0511/grace/releases">releases</a>
+        <a href="https://github.com/AmnGrg0511/grace/issues">issues</a>
+        <a href="https://github.com/AmnGrg0511/grace/blob/master/CHANGELOG.md">changelog</a>
         <a href="research.html">research</a>
         <a class="fgh" href="https://github.com/AmnGrg0511/grace" aria-label="GitHub">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -240,6 +305,15 @@ function copyCmd(btn) {
     try { document.execCommand('copy'); done(); } catch (e) {}
     s.removeAllRanges();
   }
+}
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('IntersectionObserver' in window && !reduce) {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
 }
 </script>
 </body>
