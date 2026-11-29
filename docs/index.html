@@ -27,9 +27,8 @@
   body::before { content: ""; display: block; height: 3px; background: var(--grad); }
 
   nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 22px; padding: 12px 0; border-bottom: 1px solid var(--line); background: rgba(11,12,16,.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-  nav .brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-weight: 700; color: var(--text); text-decoration: none; }
+  nav .brand { font-family: var(--mono); font-weight: 700; color: var(--text); text-decoration: none; }
   nav .brand:hover { color: var(--accent); text-decoration: none; }
-  .mascot { width: 24px; height: 24px; border-radius: 7px; display: block; }
   nav .right { margin-left: auto; display: flex; gap: 6px; font-size: 14px; }
   nav .right a { color: var(--muted); padding: 7px 13px; border-radius: 999px; transition: color .15s ease, background .15s ease; }
   nav .right a:hover { color: var(--text); background: rgba(255,106,0,.09); text-decoration: none; }
@@ -39,7 +38,7 @@
   section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 68px; }
 
   .hero { text-align: center; padding: 72px 0 56px; background: radial-gradient(720px 340px at 50% 0%, rgba(255,106,0,.13), transparent 72%); }
-  .wordmark { font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace; font-size: clamp(9px, 2.5vw, 16px); line-height: 1.12; letter-spacing: 0; font-variant-ligatures: none; display: inline-block; margin-bottom: 22px; overflow-x: auto; max-width: 100%; }
+  .wordmark { font-family: "DejaVu Sans Mono", "Liberation Mono", Menlo, Consolas, monospace; font-size: clamp(9px, 2.5vw, 16px); line-height: 1.12; letter-spacing: 0; font-variant-ligatures: none; text-align: left; display: inline-block; margin-bottom: 22px; overflow-x: auto; max-width: 100%; }
   .wm-dim { color: #6a6f78; }
   .wm-hot { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero h1 { font-size: clamp(30px, 5.5vw, 46px); line-height: 1.15; margin: 22px 0 14px; letter-spacing: -0.5px; }
@@ -91,9 +90,8 @@
 
   footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(11,12,16,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
   .fwrap { max-width: 960px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; gap: 16px; }
-  .fbrand { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-weight: 700; color: var(--text); text-decoration: none; }
+  .fbrand { font-family: var(--mono); font-weight: 700; color: var(--text); text-decoration: none; }
   .fbrand:hover { color: var(--accent); text-decoration: none; }
-  .fbrand .mascot { width: 18px; height: 18px; border-radius: 5px; }
   .flic { color: var(--muted); font-size: 12.5px; }
   .finstall { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow-x: auto; max-width: 46vw; }
   .fright { margin-left: auto; display: flex; gap: 16px; align-items: center; }
@@ -109,7 +107,7 @@
 <div class="wrap">
 
   <nav>
-    <a class="brand" href="#" onclick="toTop(event)"><img class="mascot" src="logo.png" alt="grace mascot"><span>grace</span></a>
+    <a class="brand" href="#" onclick="toTop(event)">grace</a>
     <span class="right">
       <a href="#loop">the loop</a>
       <a href="#features">capabilities</a>
@@ -215,7 +213,7 @@
 
   <footer>
     <div class="fwrap">
-      <a class="fbrand" href="#" onclick="toTop(event)"><img class="mascot" src="logo.png" alt="">grace</a>
+      <a class="fbrand" href="#" onclick="toTop(event)">grace</a>
       <span class="flic">MIT · Apache-2.0</span>
       <code class="finstall">curl -fsSL https://amngrg0511.github.io/grace/install.sh | sh</code>
       <span class="fright">
