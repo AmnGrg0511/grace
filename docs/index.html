@@ -9,6 +9,10 @@
 <meta property="og:title" content="grace — one binary, any endpoint">
 <meta property="og:description" content="A minimal agent core in Rust. Honest errors, bounded delegation, memory that never leaves your machine.">
 <meta property="og:image" content="logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="grace — one binary, any endpoint">
+<meta name="twitter:description" content="A minimal agent core in Rust. Honest errors, bounded delegation, memory that never leaves your machine.">
+<meta name="twitter:image" content="logo.png">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
   :root {
@@ -123,6 +127,24 @@
   .fgh svg { width: 20px; height: 20px; fill: currentColor; display: block; }
   @media (max-width: 760px) { .finstall { display: none; } }
 
+  .quick { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; padding: 18px 0 6px; }
+  .q { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font-size: 14px; color: var(--muted); max-width: 320px; }
+  .q b { color: var(--accent); font-family: var(--mono); font-weight: 400; margin-right: 10px; }
+  .q code { font-family: var(--mono); color: var(--text); font-size: 13px; }
+  .q span { display: block; margin-top: 4px; font-size: 12.5px; }
+  .dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .dl a { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; color: var(--text); font-size: 15px; transition: border-color .15s ease; }
+  .dl a span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; font-family: var(--mono); }
+  .dl a:hover { border-color: rgba(255,106,0,.55); text-decoration: none; }
+  table.fit { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  table.fit th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  table.fit td { padding: 12px 14px; border-bottom: 1px dashed var(--line); color: var(--muted); vertical-align: top; }
+  table.fit td:first-child { font-family: var(--mono); color: var(--accent-dim); font-size: 13px; white-space: nowrap; }
+  table.fit td:last-child { color: var(--text); }
+  h2 .anchor { opacity: 0; margin-left: 10px; color: var(--accent-dim); text-decoration: none; font-family: var(--mono); font-weight: 400; font-size: 15px; }
+  h2:hover .anchor { opacity: 1; }
+  .src-note { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .lead.small { font-size: 13.5px; margin-top: 14px; }
   @media (max-width: 640px) { .hero { padding: 52px 0 40px; } nav .right { gap: 12px; } }
 </style>
 </head>
@@ -175,11 +197,16 @@
     <p class="label">speaks to any OpenAI-compatible endpoint</p>
     <p class="list">OpenAI<i>·</i>OpenRouter<i>·</i>GitHub Copilot<i>·</i>Ollama<i>·</i>vLLM<i>·</i>LM Studio<i>·</i>your gateway</p>
   </div>
+  <div class="quick">
+    <div class="q"><b>1</b>install<code>curl -fsSL https://amngrg0511.github.io/grace/install.sh | sh</code></div>
+    <div class="q"><b>2</b>run<code>grace</code><span>the first-start wizard walks you through your provider once</span></div>
+    <div class="q"><b>3</b>ask<code>read this repo and add a health check</code></div>
+  </div>
   <div class="divider" aria-hidden="true"></div>
 
   <section id="loop" class="reveal">
     <span class="kicker">The whole engine</span>
-    <h2>One loop. Bounded. Honest.</h2>
+    <h2>One loop. Bounded. Honest.<a class="anchor" href="#loop" aria-label="link to this section">#</a></h2>
     <p class="lead">One loop, one budget. Silence is a bug: an empty or failed answer always says why.</p>
 <pre class="ascii">
 <span class="hl">Your prompt</span>
@@ -197,7 +224,7 @@
 
   <section id="features" class="reveal">
     <span class="kicker">What it does</span>
-    <h2>Small core, real capabilities</h2>
+    <h2>Small core, real capabilities<a class="anchor" href="#features" aria-label="link to this section">#</a></h2>
     <div class="grid">
       <div class="card"><h3><span>01</span>Corporate gateways</h3>
         <p>Tier-gated model lists, intercepting proxies, custom context windows. Built against a real one.</p></div>
@@ -217,26 +244,76 @@
   <div class="divider" aria-hidden="true"></div>
 
   <section id="demo" class="reveal">
-    <span class="kicker">Real output</span>
-    <h2>Delegation, as it actually renders</h2>
-    <p class="lead">Real output, not a mockup.</p>
+    <span class="kicker">Live capture</span>
+    <h2>One real session<a class="anchor" href="#demo" aria-label="link to this section">#</a></h2>
+    <p class="lead">Captured from a live run: one prompt, one tool call, one answer.</p>
     <div class="term">
-      <div class="bar"><i></i><i></i><i></i><span>grace — chat</span></div>
-<pre>
-<span class="dim">&gt;</span> Audit every module for missing error handling, then fix main.rs
+      <div class="bar"><i></i><i></i><i></i><span>grace — live capture</span></div>
+<pre><span style="color:#9a7c60;"> ██████╗ ██████╗  █████╗  ██████╗███████╗</span>
+<span style="color:#9a7c60;">██╔════╝ ██╔══██╗██╔══██╗██╔════╝██╔════╝</span>
+<span style="color:#9a7c60;">██║  ███╗██████╔╝███████║██║     █████╗</span>
+<span style="color:#ff8428;">██║   ██║██╔══██╗██╔══██║██║     ██╔══╝</span>
+<span style="color:#ff8428;">╚██████╔╝██║  ██║██║  ██║╚██████╗███████╗</span>
+<span style="color:#ff8428;"> ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚══════╝</span>
+[grace] transport=openai-http model=glm-5.3-flash ctx=? tools=9
+<span style="color:#ff692d;">Grace is ready. How may I help you, Sir?</span>
 
-  <span class="accent">⇢ delegating (budget 25):</span> audit every module for missing error handling
-      <span class="dim">· sub-agent done after 11 iterations</span>
-  <span class="accent">●</span> edit(src/main.rs)
-</pre>
+<span style="color:#b09474;background:#1e1b18;"> ℹ &quot;/&quot; for commands · /model the model list · /provider the endpoint · /effort the reasoning · /skin the theme · /info this session · /verbose tool output · /exit to leave </span>
+
+<span style="color:#9a7c60;">· gateway.example.com · glm-5.3-flash · ~408 tok · compacts near ~24k tok · 0:00</span>
+<span style="color:#ffa848;">» Count the Rust source files under src/ and tell me which file is largest.</span>
+<span style="color:#ffb000;">●</span> <span style="color:#ffeed8;">bash</span><span style="color:#9a7c60;">({&quot;command&quot;: &quot;find src -type f -name &#x27;*.rs&#x27; | wc -l &amp;&amp; find src -type f -name &#x27;*.rs&#x27; -printf &#x27;%s %p\n&#x27; | sort -rn | head -5&quot;})</span>
+    <span style="color:#9a7c60;">·</span> <span style="color:#ffb000;">Σ</span><span style="opacity:.72;"> ~62 tok · 50ms</span>
+
+Verified with a fresh count, Sir — the recalled figures hold:
+<span style="font-weight:600;">• 67</span> Rust source files under <span style="color:#ffc95c;">src/</span>
+<span style="font-weight:600;">• </span>Largest: <span style="color:#ffc95c;">src/ui/chat.rs</span> at 72,848 bytes (~71 KB)
+<span style="font-weight:600;">• </span>Runners-up: <span style="color:#ffc95c;">src/ui/stream.rs</span> (52 KB), <span style="color:#ffc95c;">src/ui/markdown.rs</span> (49 KB), <span style="color:#ffc95c;">src/session/store.rs</span> (43 KB), <span style="color:#ffc95c;">src/core/context.rs</span> (39 KB)
+
+
+<span style="color:#9a7c60;">· gateway.example.com · glm-5.3-flash · 1919 tok · compacts near ~24k tok · 0:10</span>
+<span style="color:#ffa848;">» </span></pre>
     </div>
+    <p class="src-note">unmodified pane capture; the endpoint is redacted</p>
+
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <section id="downloads" class="reveal">
+    <span class="kicker">Binaries</span>
+    <h2>Download for your machine<a class="anchor" href="#downloads" aria-label="link to this section">#</a></h2>
+    <p class="lead">Statically linked. Drop it in your PATH and go.</p>
+    <div class="dl">
+      <a href="https://github.com/AmnGrg0511/grace/releases/latest/download/grace-x86_64-unknown-linux-musl.tar.gz">linux x86_64<span>musl, static</span></a>
+      <a href="https://github.com/AmnGrg0511/grace/releases/latest/download/grace-aarch64-unknown-linux-musl.tar.gz">linux aarch64<span>musl, static</span></a>
+      <a href="https://github.com/AmnGrg0511/grace/releases/latest/download/grace-aarch64-apple-darwin.tar.gz">macOS Apple silicon<span>universal binary</span></a>
+      <a href="https://github.com/AmnGrg0511/grace/releases/latest/download/grace-x86_64-apple-darwin.tar.gz">macOS Intel<span>universal binary</span></a>
+    </div>
+    <p class="lead small">or build from source: <code>cargo build --release</code></p>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <section id="fit" class="reveal">
+    <span class="kicker">Position</span>
+    <h2>Where grace fits<a class="anchor" href="#fit" aria-label="link to this section">#</a></h2>
+    <p class="lead">Same loop, different bet.</p>
+    <table class="fit">
+      <tr><th></th><th>flagship harnesses</th><th>grace</th></tr>
+      <tr><td>models</td><td>tied to their own endpoints and plans</td><td>any OpenAI-compatible endpoint, including corporate gateways</td></tr>
+      <tr><td>accounts</td><td>sign-in, plans, quotas</td><td>none — bring your own key, stored locally</td></tr>
+      <tr><td>binary</td><td>Node runtimes and desktop installers</td><td>one static binary</td></tr>
+      <tr><td>corporate reality</td><td>built for consumer access first</td><td>built against tier-gated gateways and intercepting proxies</td></tr>
+      <tr><td>the code</td><td>closed, or sprawling</td><td>small enough to read end to end</td></tr>
+    </table>
+  </section>
   </section>
 
   <div class="divider" aria-hidden="true"></div>
 
   <section id="honest" class="reveal">
     <span class="kicker">By design</span>
-    <h2>What it doesn't do</h2>
+    <h2>What it doesn't do<a class="anchor" href="#honest" aria-label="link to this section">#</a></h2>
     <ul class="goals">
       <li><b>No multi-provider fallback.</b> Compose behind <code>ProviderTransport</code> if you need it.</li>
       <li><b>No async runtime.</b> Blocking I/O keeps the control flow readable.</li>
@@ -250,7 +327,7 @@
 
   <section id="faq" class="reveal">
     <span class="kicker">Fair questions</span>
-    <h2>Asked before you did</h2>
+    <h2>Asked before you did<a class="anchor" href="#faq" aria-label="link to this section">#</a></h2>
     <p class="lead">Short answers, no hedging.</p>
     <details>
       <summary>Where do my API keys live?</summary>
