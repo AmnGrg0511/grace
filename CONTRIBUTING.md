@@ -1,64 +1,52 @@
 # Contributing to Grace
 
-Grace is a minimal, vendor-neutral ReAct agent core, built for core developers
-who want a fast CLI agent without unnecessary features. Contributions that
-shrink the core or fix a real bug are especially welcome; contributions that
-add optional surface area need a concrete use case.
+Grace is a minimal, vendor-neutral ReAct agent core. Contributions that shrink the core or fix a real bug are welcome. Contributions that add surface area need a concrete use case.
 
 ## Build
 
 ```bash
-CARGO_TARGET_DIR=/path/to/target cargo build --release
+cargo build --release
 ```
 
-(`CARGO_TARGET_DIR` is only needed if your home/repo partition has quota
-limits — set it to any writable scratch path.)
+If your home or repo partition has quota limits, point the target dir at any writable scratch path:
+
+```bash
+CARGO_TARGET_DIR=/path/to/scratch cargo build --release
+```
 
 ## Test
 
 ```bash
-CARGO_TARGET_DIR=/path/to/target cargo test --release
+cargo test
 ```
 
-All 41 tests must pass before a PR is considered.
+The suite is hermetic; no network or services are required, and the full suite must pass before a PR is considered. `tests/live_endpoint.rs` exercises a real provider and is ignored unless `GRACE_LIVE_BASE_URL`, `GRACE_LIVE_API_KEY`, and `GRACE_LIVE_MODEL` are set.
 
 ## Lint
 
 ```bash
-CARGO_TARGET_DIR=/path/to/target cargo clippy --all-targets --release -- -D warnings
+cargo clippy --all-targets --release -- -D warnings
 ```
 
-Clippy must be clean with `-D warnings` — no exceptions, no `#[allow]` without
-a comment justifying it (see `transport_copilot.rs` for the pattern: allow
-dead_code on wire-format structs with a comment explaining why).
+Clippy must be clean with `-D warnings`. No `#[allow]` without a comment explaining why the lint is wrong there; see `src/transport/copilot.rs` for the pattern.
 
 ## Code conventions
 
-- `#![forbid(unsafe_code)]` stays in every crate root — never removed.
-- Use official/native crates only; don't reinvent standard functionality.
-  Every new dependency must earn its place — justify it in the PR description.
-- No vendor lock-in: the core (`agent.rs`, `transport.rs`, `tool.rs`) must stay
-  provider-agnostic. Vendor-specific code lives in its own `transport_*.rs`
-  module and must not leak into the agent loop.
-- Match existing style; no drive-by reformatting in a functional PR.
+- `#![forbid(unsafe_code)]` stays in every crate root.
+- Use official crates rather than reimplementing standard functionality. Every new dependency needs a justification in the PR description.
+- The core (`src/core/`) stays provider-agnostic. Vendor-specific code lives in its own `transport/*.rs` module and never leaks into the agent loop.
+- Match the existing style. No drive-by reformatting in a functional PR.
 
 ## Release process
 
-1. Bump `version` in `Cargo.toml`.
-2. Update `CHANGELOG` section in README (or a `CHANGELOG.md` if one exists).
-3. `cargo build --release` + `cargo test --release` + `cargo clippy -- -D warnings`
-   must all be clean.
-4. Tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-5. Cross-compile and verify all 4 release targets build:
-   - `x86_64-unknown-linux-musl`
-   - `aarch64-unknown-linux-musl`
-   - `x86_64-apple-darwin`
-   - `aarch64-apple-darwin`
-6. Update `packaging/homebrew/grace.rb` with the new version's release
-   tarball sha256 sums.
-7. Update `scripts/install.sh` if the release asset naming changed.
+1. Update `CHANGELOG.md`.
+2. Bump `version` in `Cargo.toml`.
+3. Make the verify loop green: `cargo test`, `cargo clippy --all-targets --release -- -D warnings`, `cargo test --release`, `cargo build --release`.
+4. Commit `Cargo.toml`, `Cargo.lock`, and `CHANGELOG.md` as one `chore: release vX.Y.Z` commit.
+5. Tag and push: `git tag -a vX.Y.Z && git push origin vX.Y.Z`.
+
+CI builds the four targets (x86_64 and aarch64 Linux musl, x86_64 and aarch64 macOS) and publishes the GitHub release from the tag. The tag and `Cargo.toml` must agree; the release workflow refuses to build otherwise.
 
 ## Reporting issues
 
-Open a GitHub issue with: Grace version (`grace --help` header), OS/arch,
-the exact command that failed, and full stderr output.
+Open a GitHub issue with the grace version (`grace --help` header), OS and arch, the exact command that failed, and the full stderr output.
