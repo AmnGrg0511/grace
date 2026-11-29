@@ -7,8 +7,7 @@
 <meta name="description" content="One binary. Any endpoint. No accounts. A minimal Rust agent core for your terminal — and your corporate gateway.">
 <meta property="og:title" content="grace — one binary, any endpoint">
 <meta property="og:description" content="A minimal agent core in Rust. Honest errors, bounded delegation, memory that never leaves your machine.">
-<meta property="og:image" content="logo.png">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23ff6a00'/%3E%3Ctext%20x='32'%20y='45'%20font-family='monospace'%20font-size='34'%20font-weight='700'%20text-anchor='middle'%20fill='%230b0c10'%3Eg%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #0b0c10; --panel: #14161c; --line: #23262e;
@@ -37,7 +36,9 @@
   section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 68px; }
 
   .hero { text-align: center; padding: 72px 0 56px; background: radial-gradient(720px 340px at 50% 0%, rgba(255,106,0,.13), transparent 72%); }
-  .hero img { width: 96px; height: 96px; border-radius: 18px; }
+  .wordmark { font-family: var(--mono); font-size: clamp(9px, 2.5vw, 16px); line-height: 1.12; display: inline-block; margin-bottom: 22px; overflow-x: auto; max-width: 100%; }
+  .wm-dim { color: #6a6f78; }
+  .wm-hot { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero h1 { font-size: clamp(30px, 5.5vw, 46px); line-height: 1.15; margin: 22px 0 14px; letter-spacing: -0.5px; }
   .hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p.sub { color: var(--muted); font-size: 18px; max-width: 620px; margin: 0 auto 30px; }
@@ -116,7 +117,12 @@
   </nav>
 
   <header class="hero">
-    <img src="logo.png" alt="grace logo">
+<pre class="wordmark" aria-label="grace"><span class="wm-dim"> ██████╗ ██████╗  █████╗  ██████╗███████╗
+██╔════╝ ██╔══██╗██╔══██╗██╔════╝██╔════╝
+██║  ███╗██████╔╝███████╗██║     █████╗
+</span><span class="wm-hot">██║   ██║██╔══██╗██╔══██║██║     ██╔══╝
+╚██████╔╝██║  ██║██║  ██║╚██████╗███████╗
+ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚══════╝</span></pre>
     <h1>One binary. <em>Any endpoint.</em> No accounts.</h1>
     <p class="sub">A minimal agent core in Rust. Honest errors, bounded delegation,
     and memory that never leaves your machine.</p>
